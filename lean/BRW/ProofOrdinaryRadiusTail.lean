@@ -174,8 +174,10 @@ private theorem fieldRootChildren_preserving {A : Type*} [MeasurableSpace A]
   exact ((measurePreserving_eval_infinitePi (fun _ : Unit ↦ μ) ()).prod hc).comp
     ((hs.symm E.symm).comp hr)
 
-def childSample (t : OrdinarySample) (j : ℕ) : OrdinarySample :=
+def Radius.childSample (t : OrdinarySample) (j : ℕ) : OrdinarySample :=
   (fun w ↦ t.1 (j :: w), fun w ↦ t.2 (j :: w))
+
+open Radius (childSample)
 
 abbrev RootBranches := ℕ × (ℕ → OrdinarySample)
 
@@ -230,7 +232,7 @@ private theorem mem_ordinaryTree_cons (c : OffspringField) (j : ℕ) (w : List �
     rw [child_mem_ordinaryTree, child_mem_ordinaryTree, ih]
     tauto
 
-private theorem position_cons (δ : StepField 5) (j : ℕ) (w : List ℕ) :
+private theorem Radius.position_cons (δ : StepField 5) (j : ℕ) (w : List ℕ) :
     position 0 δ (j :: w) = dirVec (δ [j]) + position 0 (fun u ↦ δ (j :: u)) w := by
   induction w using List.reverseRecOn with
   | nil =>
@@ -241,6 +243,8 @@ private theorem position_cons (δ : StepField 5) (j : ℕ) (w : List ℕ) :
     change position 0 δ ((j :: w) ++ [k]) = _
     rw [position_child, position_child, ih, add_assoc]
     rfl
+
+open Radius (position_cons)
 
 private def halfLineAtDepth (a : Dir 5) (n : ℕ) (x : ℤ) : Set OrdinarySample :=
   {t | ∃ w : List ℕ, w.length ≤ n ∧ w ∈ ordinaryTree t.1 ∧

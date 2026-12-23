@@ -57,6 +57,9 @@ def normalize(name, text):
         text = text.replace("abbrev Coding.Bond :=", "abbrev Bond :=")
     if name == "RecurrenceNamedCut":
         text = text.replace("abbrev Coding.slotOf (", "abbrev slotOf (")
+    if name == "ProofOrdinaryRadiusTail":
+        text = text.replace("def Radius.childSample (", "def childSample (")
+        text = text.replace("theorem Radius.position_cons (", "theorem position_cons (")
     if name == "TransienceOfZhu":
         text = text.replace("open Cut\nopen Five hiding ordinarySpatialLaw terminalCoordinates",
                             "open Cut Five")

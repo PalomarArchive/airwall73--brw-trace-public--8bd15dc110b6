@@ -45,7 +45,12 @@ digest](../evidence/port.json) of the migrated BRW modules. The normalization
 is in the script. It removes the module and visibility directives, blank
 lines and a small number of named non-proof edits. The two construction
 theorems now live under `BRW.Construction` to leave their original public
-names available in `Solution`. The three audit modules are checked separately.
+names available in `Solution`. The port gives formerly private cut encodings
+and radius helpers distinct namespaces to prevent shadowing. Ten local
+macros in the gluing argument now look up public names before falling back
+to the originating private names. The source comparison checks the
+namespaces, modules, macro calls and proof bodies. The three audit modules
+are checked separately.
 The pre-port comparison also checked that the old ledger queries were
 retained. Repeating that side of the comparison requires a local pre-port
 commit. That history is outside the standalone source snapshot.

@@ -33,7 +33,8 @@ open private occupationWeight_div ordinaryBondAvoidance_mem_Icc bondAverage_le_w
   measurableSet_ordinary_address measurableSet_avoids splitField_preserving green5_nonneg green5_poisson
   walkOp_add5 walkOp_mul5 localTime_ordinary_succ steps_ignoring_root refreshRootDirection_preserving
   walkOp_sum5 from BRW.ProofEmptyBondOccupation
-open BRW (childSample RootBranches readBranches branchesLaw)
+open BRW.Radius (childSample)
+open BRW (RootBranches readBranches branchesLaw)
 open private readBranches_preserving from BRW.ProofOrdinaryRadiusTail
 
 open Cut (OrdinarySample ordinarySpatialLaw)
