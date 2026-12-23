@@ -58,8 +58,7 @@ theorem flow_merged (p : CriticalOffspring) :
     filter_upwards [hu] with ω hω
     rw [energy_eq, onEdges_eq]
     exact (Merged.restrict_energy _ _ hω.1).symm
-  · simp only [energy_eq, onEdges_eq]
-    rw [sampleLaw_eq p 5]
+  · rw [energy_eq, onEdges_eq, sampleLaw_eq]
     exact hfin
   · rw [hr]
     exact (Construction.flow_merged p).2
