@@ -1,0 +1,2118 @@
+% Compile with pdfLaTeX until the cross-references settle.
+% The figures are drawn in TikZ. The bibliography is included below.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,top=.85in,bottom=.85in,left=1in,right=1in]{geometry}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\usepackage[colorlinks=true,linkcolor=teal!47!black,citecolor=teal!47!black,urlcolor=teal!50!black]{hyperref}
+\hypersetup{pdftitle={Recurrence and transience of the spatial trace of critical branching random walk},pdfauthor={Tianyi Bai, Xinxin Chen, Xinyi Li, Runsheng Liu and Yuval Peres}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+% Notation
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Reff}{R_{\rm eff}}
+\newcommand{\defn}[1]{\textup{\textbf{#1}}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_c}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\flux}{\operatorname{flux}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\pord}{\mathbb P^{\ord}}
+\newcommand{\eord}{\mathbb E^{\ord}}
+\newcommand{\Miss}{\mathsf M}
+\newcommand{\hb}{\bar h}
+\newcommand{\Tr}{\mathcal T}
+
+% Page layout
+\linespread{.98}
+\widowpenalty=5000
+\clubpenalty=5000
+\displaywidowpenalty=5000
+\captionsetup{labelsep=period}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\textfloatsep}{11pt plus 2pt minus 3pt}
+\setlength{\intextsep}{8pt plus 2pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\AtBeginDocument{\abovedisplayskip=6pt plus 2pt minus 3pt \belowdisplayskip=\abovedisplayskip}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+
+% Figure styles
+\tikzset{
+  branch/.style={line width=.85pt,draw=black!72},
+  hold/.style={line width=1.7pt,draw=orange!75!black},
+  freeedge/.style={line width=1.35pt,draw=teal!64!black},
+  candidate/.style={line width=.9pt,draw=violet!70!black,dashed},
+  core/.style={circle,draw=teal!65!black,fill=teal!65!black,inner sep=2.25pt},
+  bud/.style={circle,draw=orange!85!black,fill=orange!45,inner sep=2.4pt},
+  dot/.style={circle,draw=black!75,fill=white,inner sep=2.1pt}}
+
+\begin{document}
+\lefthyphenmin=2
+\righthyphenmin=3
+\begin{center}
+{\LARGE\bfseries Recurrence and transience of the spatial trace\\[4pt] of critical branching random walk\par}
+\vspace{12pt}
+{\large Tianyi Bai\textsuperscript{1}, Xinxin Chen\textsuperscript{2}, Xinyi Li\textsuperscript{3},\\[3pt] Runsheng Liu\textsuperscript{4} and Yuval Peres\textsuperscript{5}\par}
+\vspace{7pt}
+{\small
+\textsuperscript{1}State Key Laboratory of Mathematical Sciences, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing, China.\quad
+\href{mailto:tianyi.bai73@amss.ac.cn}{\nolinkurl{tianyi.bai73@amss.ac.cn}}\\[2pt]
+\textsuperscript{2}School of Mathematical Sciences, Beijing Normal University, Beijing 100875, China.\quad
+\href{mailto:xinxin.chen@bnu.edu.cn}{\nolinkurl{xinxin.chen@bnu.edu.cn}}\\[2pt]
+\textsuperscript{3}Beijing International Center for Mathematical Research, Peking University, Beijing 100871, China.\quad
+\href{mailto:xinyili@bicmr.pku.edu.cn}{\nolinkurl{xinyili@bicmr.pku.edu.cn}}\\[2pt]
+\textsuperscript{4}School of Mathematical Sciences, Peking University, Beijing 100871, China.\quad
+\href{mailto:liurunsheng@pku.edu.cn}{\nolinkurl{liurunsheng@pku.edu.cn}}\\[2pt]
+\textsuperscript{5}Beijing Institute of Mathematical Sciences and Applications, Beijing, China.\quad
+\href{mailto:yperes@bimsa.cn}{\nolinkurl{yperes@bimsa.cn}}\par}
+\vspace{7pt}
+{\small Revised 23 December 2026}
+\end{center}
+
+%====================================================================
+
+\begin{abstract}
+On a critical Galton--Watson tree conditioned to survive, assign to
+each edge an independent simple random walk step in $\Z^d$. Keep one copy of each
+lattice bond traversed. For every offspring law of finite positive
+variance, simple random walk on the resulting graph is almost surely
+transient in dimension five and recurrent in every higher dimension.
+We count the ways to rejoin the tree after cutting its unique infinite
+ray. In dimension five we also prove that the effective resistance
+from the origin to infinity has finite mean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose each particle of a branching random walk in $\Z^d$ draws a line as it steps from one site to the next. Now start a walker at the origin. At each step it chooses uniformly among the lines at its present site, counting each line once however often it was drawn. Will it keep coming back?
+
+We show that the answer changes between dimensions five and six. In dimension six and above the walker returns infinitely often, although only finitely many particles ever visit the origin. In dimension five the walker, like the particles, eventually leaves the origin for good.
+
+\subsection{The model and the main result}
+Let $\xi$ be the number of children of an individual, with
+$\Pp(\xi=k)=p_k$ for $k\ge0$. The \defn{offspring law} $p=(p_k)_{k\ge0}$
+is \defn{critical}, meaning that $\E\xi=1$, and throughout we assume
+\[
+                 0<\sigma^2:=\operatorname{Var}\xi<\infty.
+\]
+Thus $p_0>0$ and $p_k>0$ for some $k\ge2$. In an \defn{ordinary tree},
+or \defn{Galton--Watson tree}, the individuals, called \defn{particles},
+reproduce independently with law $p$. The \defn{genealogical tree}
+joins each particle to its children, which we order from first to last.
+The initial particle is the \defn{root}. A \defn{path} is a sequence of
+vertices with an edge joining each vertex to the next. It is
+\defn{simple} if no vertex is repeated. The \defn{tree distance} between
+two particles counts the edges of the unique simple path joining them.
+Those at distance $n$ from the root form \defn{generation~$n$}.
+
+Write $Z_n$ for the size of this generation and $q_n$ for the probability
+that $Z_n>0$. Let $f(s)=\E s^\xi$ be the \defn{generating function}.
+Given $\xi$, the chance that all $\xi$ child trees die out by their
+$n$th generation is $(1-q_n)^\xi$. Thus $q_0=1$ and $q_{n+1}=1-f(1-q_n)$.
+Strict convexity and $f'(1)=1$ give $f(s)>s$ for $0\le s<1$.
+Hence $q_n\downarrow0$ and the tree dies out almost surely.
+
+To build the infinite \defn{Kesten tree} \cite{kesten86,lpp}, start at its root
+$o=u_0$. Give each $u_i$ independently a \defn{size-biased} number
+$\hat\xi_i$ of children, with $\Pp(\hat\xi_i=k)=kp_k$. Choose one
+of them uniformly to be $u_{i+1}$. Call the others \defn{side children}
+and the independent ordinary trees they start \defn{side trees}.
+A \defn{ray} is an infinite simple path. Since the side trees are finite, the
+\defn{spine}
+$u_0,u_1,\ldots$ is the unique ray from $o$. Write $e_i=u_i u_{i+1}$.
+Deleting all the $e_i$ leaves finite components. We call the one
+containing $u_i$ \defn{bush~$i$}. Figure~\ref{fig:kesten} shows the first few.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  sp/.style={line width=1.4pt,draw=black!80},
+  br/.style={line width=.6pt,draw=black!55},
+  spt/.style={circle,fill=black!80,inner sep=0pt,minimum size=5pt},
+  pt/.style={circle,fill=white,draw=black!70,inner sep=0pt,minimum size=4pt}]
+\foreach \i in {0,...,5} {\coordinate (u\i) at (1.8*\i,0);}
+\draw[sp] (u0)--(u1)--(u2)--(u3)--(u4)--(u5);
+\draw[sp,->] (u5)--(10,0) node[right,font=\small] {to $\infty$};
+% bushes
+\draw[br] (u0)--(-.3,-.8)--(-.6,-1.5) (-.3,-.8)--(0,-1.5) (u0)--(.4,-.8);
+\draw[br] (u1)--(1.8,-.8);
+\draw[br] (u2)--(3.3,-.8)--(3.1,-1.5) (u2)--(3.9,-.8)--(3.7,-1.5)--(3.5,-2.2) (3.7,-1.5)--(4,-2.2) (3.9,-.8)--(4.3,-1.5);
+\draw[br] (u4)--(7.0,-.8) (u4)--(7.6,-.8)--(7.6,-1.5);
+\foreach \p in {(-.3,-.8),(-.6,-1.5),(0,-1.5),(.4,-.8),(1.8,-.8),(3.3,-.8),(3.1,-1.5),(3.9,-.8),(3.7,-1.5),(3.5,-2.2),(4,-2.2),(4.3,-1.5),(7.0,-.8),(7.6,-.8),(7.6,-1.5)} {\node[pt] at \p {};}
+\foreach \i in {0,...,5} {\node[spt] at (u\i) {}; \node[font=\small,above] at (1.8*\i,.08) {$u_{\i}$};}
+\node[font=\small,above] at (.9,0) {$e_0$}; \node[font=\small,above] at (2.7,0) {$e_1$};
+\draw[rounded corners=6pt,dashed,teal!60!black] (2.95,.55) rectangle (4.75,-2.5);
+\node[font=\small,teal!40!black,anchor=north] at (3.85,-2.5) {bush $2$};
+\node[font=\small,align=left,anchor=west] at (8.4,-1.4) {$\Pp(\hat\xi_i=k)=kp_k$\\[2pt] One of the $\hat\xi_i$ children\\ continues the spine.};
+\end{tikzpicture}
+\caption{The thick edges form the spine. Bush $2$ consists of $u_2$ and the
+ordinary trees growing from its other children.}
+\label{fig:kesten}
+\end{figure}
+
+\begin{samepage}
+Why is this called the tree \defn{conditioned to survive}? Fix a tree
+through generation $j$, with $k$ particles in that generation. Conditioning
+an ordinary tree to reach generation $n>j$ multiplies the probability
+of this finite configuration by
+\[
+            \frac{1-(1-q_{n-j})^k}{q_n}\ \longrightarrow\ k,
+\]
+since $q_{n+1}/q_n\to f'(1)=1$. In our construction, specifying which
+one of the $k$ particles lies on the spine cancels every size bias on
+the path to it, since $mp_m/m=p_m$. Summing over the $k$ choices gives
+exactly the limiting law through generation $j$.
+\par\end{samepage}
+
+To make a \defn{branching random walk}, put the root at $0\in\Z^d$
+and give each child an independent step, uniform among the $2d$ nearest
+neighbours of its parent. Write $S(v)$ for the site of particle $v$.
+Thus the \defn{spatial spine} $Y_i=S(u_i)$ takes independent uniform
+nearest-neighbour steps, a \defn{simple random walk} on $\Z^d$.
+The \defn{local time} $L_x$ counts the particles at $x$.
+
+An unordered nearest-neighbour pair in $\Z^d$ is a \defn{bond}. We reserve the word \emph{edge} for trees and other graphs. The
+\defn{spatial trace} $H$ has one vertex at each visited site and one
+edge for each bond traversed by at least one parent--child step. In
+Figure~\ref{fig:genealogy-trace}, $ac$ and $ch$ give just one edge.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  branch/.style={line width=.8pt,draw=black!72},
+  particle/.style={circle,draw=black!80,fill=white,inner sep=0pt,minimum size=5.2pt,line width=.7pt},
+  visitA/.style={particle,fill=orange!78!black,draw=orange!50!black},
+  visitB/.style={particle,rectangle,fill=teal!70!black,draw=teal!65!black,minimum size=5.4pt},
+  tag/.style={font=\small,inner sep=3.9pt},
+  title/.style={font=\small\bfseries,inner sep=1pt}]
+\node[title] at (2.45,3.25) {Genealogical tree};
+\coordinate (o) at (2.42,2.72);
+\coordinate (a) at (1.25,1.90);  \coordinate (b) at (3.62,1.90);
+\coordinate (c) at (.72,1.03);   \coordinate (d) at (1.91,1.03);
+\coordinate (e) at (3.05,1.03);  \coordinate (f) at (4.22,1.03);
+\coordinate (g) at (.26,.18);    \coordinate (h) at (1.15,.18);
+\draw[branch] (o)--(a)--(c)--(g) (c)--(h) (a)--(d) (o)--(b)--(e) (b)--(f);
+\foreach \n in {o,b,d,f,g} {\node[particle] at (\n) {};}
+\foreach \n in {a,h} {\node[visitA] at (\n) {};}
+\foreach \n in {c,e} {\node[visitB] at (\n) {};}
+\node[tag,right] at (o) {$o$}; \node[tag,above left] at (a) {$a$};
+\node[tag,above right] at (b) {$k$}; \node[tag,left] at (c) {$c$};
+\node[tag,right] at (d) {$d$}; \node[tag,left] at (e) {$m$};
+\node[tag,right] at (f) {$f$}; \node[tag,left] at (g) {$g$};
+\node[tag,right] at (h) {$h$};
+\draw[->,line width=.8pt,black!60] (4.85,1.48)--(5.87,1.48);
+\node[title] at (7.82,3.25) {Spatial trace};
+\begin{scope}[shift={(6.72,.41)},x=1.10cm,y=1.03cm]
+\draw[step=1,gray!22,line width=.3pt] (-.19,-.16) grid (2.19,2.17);
+\draw[branch,line width=1.1pt] (0,0)--(1,0)--(2,0)
+  (0,0)--(0,1)--(0,2) (0,1)--(1,1)--(1,0) (1,1)--(2,1);
+
+\foreach \p in {(0,0),(0,1),(0,2),(2,0),(2,1)} {\node[particle] at \p {};}
+\node[visitA] at (1,0) {}; \node[visitB] at (1,1) {};
+\node[tag,below left] at (0,0) {$o$}; \node[tag,left] at (0,1) {$k$};
+\node[tag,above] at (0,2) {$f$}; \node[tag,below] at (1,0) {$a,h$};
+\node[tag,above] at (1,1) {$c,m$}; \node[tag,right] at (2,0) {$d$};
+\node[tag,right] at (2,1) {$g$};
+\end{scope}
+\end{tikzpicture}
+\caption{Particles $a,h$ meet at one site and $c,m$ at another. The paths $oac$
+and $okm$ close a cycle in the trace. The return step $ch$ adds no new edge.}
+\label{fig:genealogy-trace}
+\end{figure}
+
+With $H$ fixed, \defn{simple random walk on $H$} starts at $0$ and at
+each step chooses a uniformly random neighbour in $H$. It is
+\defn{recurrent} if it returns to $0$ with probability one and
+\defn{transient} otherwise. Restarting at each return shows that almost surely
+the number of
+visits to $0$ is infinite in the first case and finite in the second.
+
+\begin{theorem}\label{thm:main}
+For every critical offspring law of finite positive variance, almost surely
+the walk on $H$ is transient if $d=5$ and recurrent if $d\ge6$.
+\end{theorem}
+
+Here the almost sure assertion concerns the choice of the tree and
+its steps. Branching may be as rare as we please. For instance, take
+$p_0=p_2=\delta$ and $p_1=1-2\delta$. In dimension five transience
+holds for every $0<\delta\le1/2$. At $\delta=0$ we have the trace of a
+single walk, which is recurrent \cite{rel-BGGL}. We make no assertion
+here about the walk on $H$ for $d\le4$.
+
+
+
+\subsection{Flows and resistance}\label{sec:flows}
+Our proofs use electrical networks. A graph is \defn{locally finite} if each vertex has finite \defn{degree}, the number of incident edges. A \defn{network} is a connected, locally finite graph with a positive \defn{conductance} $c_f$ on each edge $f$. We allow \defn{parallel edges}, that is, several edges with the same endpoints. The \defn{network walk} chooses each incident edge with probability proportional to its conductance. On $H$ we take unit conductances, which gives simple random walk.
+
+A \defn{current} $J$ assigns a real number to each directed edge, with $J(-f)=-J(f)$ on reversal. Its \defn{divergence} $\operatorname{div}J(x)$ is the sum of its values on the edges directed out of $x$. A \defn{unit flow} $\theta$ from $o$ to infinity is a current with divergence one at $o$ and zero elsewhere. For a finite vertex set $A$ let its \defn{edge boundary} $\partial A$ consist of the edges with exactly one endpoint in $A$, directed outwards. The \defn{flux} of $J$ through this boundary is
+\[
+         \flux_A J=\sum_{f\in\partial A}J(f).
+\]
+Summing divergences over $A$ cancels the internal edges. Thus $\theta$ is a unit flow precisely when
+\begin{equation}\label{eq:unitflow}
+ \flux_A\theta=\one_{\{o\in A\}}\qquad\text{for every finite }A.
+\end{equation}
+
+Choose one direction on each edge as its \defn{reference orientation} and count the edge once. The \defn{energy} of a current is
+\[
+       \cE(J)=\sum_f J(f)^2/c_f .
+\]
+The \defn{effective resistance} $\Reff(o,\infty)$ is the infimum of the energies of unit flows from $o$ to infinity, with $\inf\varnothing=\infty$. T.~Lyons \cite{tlyons} proved that the network walk is transient if and only if some unit flow has finite energy. We recall the proof in Section~\ref{sec:paths}. In dimension five we prove more than transience.
+
+\begin{theorem}\label{thm:flow}
+Let $d=5$. There is a random unit flow $\theta$ from $0$ to infinity on $H$ with $\E\,\cE(\theta)<\infty$. In particular $\E\Reff^H(0,\infty)<\infty$.
+\end{theorem}
+
+\subsection{The idea of the proof}\label{sec:idea}
+\paragraph{A finite model.}
+A \defn{spanning tree} of a graph is a connected subgraph that contains all vertices and no cycle. Take a finite connected graph with two distinguished vertices $o\ne z$, and choose one of its spanning trees uniformly at random. Let $e$ be an edge of the path from $o$ to $z$ in the tree. Deleting $e$ leaves a \defn{forest}, a graph without cycles, with two components. Let $A_e$ be the vertex set of the component containing $o$. The other component contains $z$.
+
+Conversely, take any spanning forest with two components that separate $o$ from $z$, and let $A$ be the component of $o$. Adding any one of the edges of $\partial A$ gives a spanning tree, and the added edge lies on its path from $o$ to $z$ (Figure~\ref{fig:model}). Thus each forest arises from exactly $|\partial A|$ pairs of a tree and an edge of its path, all equally likely. Two consequences follow. First, given the forest, the deleted edge is \emph{uniformly distributed on} $\partial A$, so we can exchange it for any other edge of $\partial A$. Second, if each cut is weighted by $1/|\partial A_e|$, each forest is counted exactly once. Hence
+\[
+ \E\sum_{e}\frac1{|\partial A_e|}=\frac{\#\{\text{spanning forests with two components separating $o$ from $z$}\}}{\#\{\text{spanning trees}\}} ,
+\]
+which by Kirchhoff's formula \cite{kirchhoff}, \cite[Chapter~4]{lp} is the effective resistance between $o$ and $z$. So the sum of the reciprocal cut sizes along the path measures resistance.
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=.82cm,font=\small,
+ v/.style={circle,fill=black!75,inner sep=0pt,minimum size=4.6pt}]
+\newcommand{\gridbase}{\draw[black!18,line width=.5pt] (0,0) grid[xstep=1,ystep=1] (4,2);}
+\newcommand{\side}{\draw[branch] (0,0)--(0,1)--(0,2) (1,0)--(1,1)--(1,2) (2,0)--(2,1) (2,0)--(3,0) (3,1)--(3,2)--(2,2) (3,2)--(4,2) (4,0)--(4,1);}
+\begin{scope}
+\gridbase \side
+\draw[hold] (0,1)--(4,1);
+\foreach \x in {0,...,4}\foreach \y in {0,1,2} \node[v] at (\x,\y) {};
+\node[left] at (0,1) {$o$}; \node[right] at (4,1) {$z$}; \node[above] at (2.5,1) {$e$};
+\node[font=\small\bfseries] at (2,2.6) {Spanning tree and an edge of its path};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\fill[teal!13,rounded corners=6pt] (-.28,-.28)--(3.28,-.28)--(3.28,.28)--(2.28,.28)--(2.28,1.28)--(1.28,1.28)--(1.28,2.28)--(-.28,2.28)--cycle;
+\gridbase \side
+\draw[branch] (0,1)--(2,1) (3,1)--(4,1);
+\foreach \a/\b in {{(1,2)}/{(2,2)},{(2,1)}/{(2,2)},{(2,1)}/{(3,1)},{(3,0)}/{(3,1)},{(3,0)}/{(4,0)}} \draw[candidate,line width=1.3pt] \a--\b;
+\foreach \x in {0,...,4}\foreach \y in {0,1,2} \node[v] at (\x,\y) {};
+\node[left] at (-.25,1) {$o$}; \node[right] at (4,1) {$z$}; \node[teal!50!black] at (.5,1.5) {$A_e$};
+\node[font=\small\bfseries] at (2,2.6) {The five ways to reconnect};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a spanning tree and its path from $o$ to $z$ (thick). Right: after deleting $e$, any of the five dashed edges of $\partial A_e$ reconnects the two components. Given the forest, each of them is equally likely to have been the deleted edge.}
+\label{fig:model}
+\end{figure}
+
+\paragraph{Three difficulties.}
+We imitate this with the spine in place of the path. Deleting the spine edge $e_n$ leaves a finite tree containing the root and an infinite tree, and we would like to count the ways to rejoin them. Three new issues arise.
+
+First, one of the two trees is infinite. In Section~\ref{sec:finite} we therefore stop the spine at a distant site $z$ and sum over its possible lengths. Both pieces are then ordinary trees, rooted at $0$ and $z$.
+
+Second, if we know the whole tree, there is only one way to rejoin it. We therefore forget part of the genealogy. What remains is called the \emph{observation}. It has to be chosen so that the joining edge is distributed on the edge boundary in proportion to conductance. We call this property the \emph{exchange identity}. We prove it for one observation when $d=5$ (Proposition~\ref{prop:starcut}) and for another when $d\ge6$ (Proposition~\ref{prop:uniform}).
+
+Third, the cuts overlap, and we need to know how their reciprocals add up. A single lemma (Lemma~\ref{lem:segment}) answers this in both directions. The sum of the reciprocals bounds from \emph{above} the energy of the average current carried by the spine, and it bounds from \emph{below} the energy of every unit flow. We use the first bound for $d=5$ and the second for $d\ge6$. The current that we obtain for $d=5$ lives on an auxiliary network above $H$, and in Section~\ref{sec:spread} we bring it down to $H$.
+
+\paragraph{Why the threshold is between five and six.}
+How many ways are there to rejoin the two parts after deleting $e_n$? Look on each side at particles whose tree distance from $e_n$ lies between $n$ and $2n$. Their expected number on each side is of order $n^2$. Indeed, there are order $n$ choices of bush and order $n$ possible distances from its spine particle, with mean population $\E(\hat\xi_i-1)=\sigma^2$ at each positive distance. The displacement of a pair on opposite sides is that of a walk of order $n$ steps, so the two particles are within a bounded distance of each other with probability of order $n^{-d/2}$. At this scale we therefore expect
+\[
+ n^2\cdot n^2\cdot n^{-d/2}=n^{(8-d)/2}
+\]
+possible joins. For $d=6$ this is of order $n$. Since $\sum_n1/n=\infty$, we expect recurrence, much as in $\Z^2$. For $d=5$ we have $\sum_nn^{-3/2}<\infty$, and we expect transience.
+
+The restriction to the scale $n$ is essential. For $d=5,6$ the expected number of \emph{all} pairs of neighbouring particles on opposite sides of $e_n$ is infinite, because a bush near $u_n$ may, with small probability, be exceptionally deep. In Lemma~\ref{lem:contacts} we discard such bushes before taking expectations.
+
+\subsection{Related work}
+Benjamini and Curien \cite[Theorem~1]{rel-BC} showed for the critical geometric offspring law that the particles of the branching walk visit the origin infinitely often precisely for $d\le4$. In \cite[Section~3.1]{rel-BC} they explain the extension to all critical offspring laws of finite variance. Legrand, Sabot and Schapira \cite{lss} treated random conductances. For ordinary trees, Le Gall and Lin \cite{rel-LGL,rel-LGL2} studied the number of distinct sites visited, and Angel, Hutchcroft and J\'arai \cite{ahj} the tail of the local time.
+
+Zhu \cite{zhu-cap} introduced branching capacity and obtained general two-sided estimates for the probability of visiting a finite set. Subsequent papers characterize branching recurrence \cite{zhu2} and describe the local limit of the sites visited on a large torus \cite{zhu}. The estimates of \cite{zhu-cap} imply the bound on the probability of hitting a cube that we need in dimension five. We describe them after Lemma~\ref{lem:mass}, where we give a short direct proof of that bound.
+
+For walks on traces, Benjamini, Gurel-Gurevich and Lyons \cite{rel-BGGL} proved that the trace of a transient walk is recurrent, and Croydon \cite{rel-Croydon} studied the walk on the trace of a single walk in more detail. Benjamini and M\"uller \cite{rel-BM} proved that the trace of a transient branching random walk on a Cayley graph is transient. J\'arai and Nachmias \cite{rel-JN} studied resistance when one retains the generation of each visit as well as its position. In high dimensions Ben Arous, Cabezas and Fribergh \cite{rel-BCF} proved a scaling limit for the walk on the trace of a large critical tree.
+
+In growing boxes of $\Z^d$, a uniformly chosen spanning tree converges in law on finite sets of edges to the \defn{uniform spanning forest}. Lyons, Peres and Sun \cite{lps} studied the graph obtained by adding to one component every lattice bond with both ends in that component, and proved that it is recurrent for $d\ge8$. Li, Liu and Peres \cite{rel-LLP} proved the same transition as in Theorem~\ref{thm:main}. For more on spanning forests with two components and resistance see \cite{rsw}.
+
+%====================================================================
+\section{Networks and cuts}\label{sec:paths}
+
+\subsection{A test for transience}
+For two currents $J,J'$ on a network we use the \defn{inner product} $\pair{J}{J'}=\sum_fJ(f)J'(f)/c_f$, provided that the sum converges absolutely. Thus $\cE(J)=\pair JJ$.
+
+\begin{lemma}[Flow criterion]\label{lem:thomson}
+On an infinite network the walk is transient if and only if some unit flow to infinity has finite energy.
+\end{lemma}
+\begin{proof}
+We recall the argument in \cite[Chapter~2]{lp}. Take a finite set $V$ containing $o$. Write $\PP_x$ for the law of the walk from $x$. Let $v(x)$ be its probability of hitting $o$ before leaving $V$, with $v(o)=1$ and $v=0$ off $V$. Put $I(f)=c_f(v(x)-v(y))$ on each edge $f$ directed from $x$ to $y$. By conditioning on the first step, $I$ has zero divergence in $V\setminus\{o\}$. For every current $J$, grouping terms by vertex gives
+\[
+       \pair{J}{I}=\sum_x v(x)\operatorname{div}J(x).
+\]
+With $J=I$ this yields
+\[
+ \cE(I)=\operatorname{div}I(o)
+ =\bigg(\sum_{f\ni o}c_f\bigg)
+       \PP_o(\text{leave $V$ before returning to }o).
+\]
+For a unit flow $\theta$ it gives $\pair{\theta}{I}=1$, whence $1\le\cE(\theta)\cE(I)$ by Cauchy--Schwarz.
+
+Exhaust the network by finite sets $V$. From each vertex of $V$ there is a path out of $V$, so the walk leaves $V$ almost surely. Hence the probabilities above decrease to the probability of never returning to $o$. If there is a unit flow of finite energy, this limit is positive and the walk is transient.
+
+Conversely, if the limit is positive, the currents $I/\cE(I)$ have energy $1/\cE(I)$, which stays bounded. They have divergence one at $o$ and, eventually, zero divergence at every other fixed vertex. A diagonal subsequence converges on every edge. By local finiteness the limit is a unit flow, and by Fatou's lemma it has finite energy.
+\end{proof}
+
+A random path gives a unit flow in the following way. Suppose the path starts at $o$ and \defn{goes to infinity}, meaning that it visits each finite set only finitely often. Its \defn{signed crossing number} on $f$ counts forward traversals less backward traversals. By cancellation these numbers sum to $\one_{\{o\in A\}}$ across $\partial A$. If the counts are integrable, their means therefore form a unit flow. We may equally well take conditional means given information that determines the network.
+
+\subsection{What does one cut cost?}
+Let $A$ be a finite proper vertex set containing $o$. We call $\partial A$ a \defn{cut} and write $\kappa(A)=\sum_{f\in\partial A}c_f$ for its \defn{total conductance}. By \eqref{eq:unitflow} and Cauchy--Schwarz, every unit flow $\theta$ satisfies
+\[
+  1=\bigg(\sum_{f\in\partial A}\theta(f)\bigg)^2
+      \le \kappa(A)\sum_{f\in\partial A}\theta(f)^2/c_f .
+\]
+So the edges of $\partial A$ carry energy at least $1/\kappa(A)$, with equality if $\theta(f)=c_f/\kappa(A)$ on each outward edge $f$. For disjoint cuts we can add these lower bounds. This is the Nash-Williams inequality \cite{nw}. Our cuts overlap, and a small example shows what then replaces it.
+
+Take the triangle of Figure~\ref{fig:triangle}, with unequal conductances, and choose a spanning tree with probability proportional to the product of its conductances. As in Section~\ref{sec:idea}, delete an edge of the path from $o$ to $z$, and let $A$ be the vertex set of the component of $o$, which we call the \defn{root side}. We count a tree once for \emph{each} edge of its path, with its full weight each time. If $A=\{o\}$, we can restore $oa$ or $oz$, and the resulting trees have weights one and two. If $A=\{o,a\}$, we can restore $az$ or $oz$, again with weights one and two. In both cases the deleted edge is $f$ with probability $c_f/\kappa(A)$. This holds on any finite network, since the product of the conductances in the two components is common to all ways of joining them.
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \shift/\j/\w in {0/0/1,4.15/1/2,8.30/2/2}{
+ \begin{scope}[xshift=\shift cm]
+ \coordinate (O) at (0,0); \coordinate (A) at (1.30,1.20);
+ \coordinate (Z) at (2.60,0);
+ \draw[black!35,densely dashed] (O)--(A)--(Z)--cycle;
+ \ifcase\j
+    \draw[freeedge] (O)--(A)--(Z);
+ \or
+    \draw[branch] (A)--(Z); \draw[freeedge] (O)--(Z);
+ \or
+    \draw[branch] (O)--(A); \draw[freeedge] (O)--(Z);
+ \fi
+ \node[core,label=left:{$o$}] at (O) {};
+ \node[dot,label=above:{$a$}] at (A) {};
+ \node[core,label=right:{$z$}] at (Z) {};
+ \node[below] at (1.3,-.18) {weight $\w$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The three spanning trees of a triangle with $c_{oa}=c_{az}=1$
+and $c_{oz}=2$. Thick edges give the path from $o$ to $z$. Deleting its
+first edge leaves $o$ alone in the first two trees. In the third it
+leaves $o$ together with $a$.}
+\label{fig:triangle}
+\end{figure}
+
+In the triangle the mean path sends $1/5$ through $a$ and $4/5$ directly from $o$ to $z$, with energy
+\[
+          2(1/5)^2+\tfrac12(4/5)^2=2/5.
+\]
+Each of the two cuts occurs in trees of combined weight three out of five and has cost $1/\kappa(A)=1/3$. Both cuts contain $oz$, yet adding their costs, weighted by the probability of occurrence, gives the very same answer, $2\cdot(3/5)\cdot(1/3)=2/5$. Our first task is to get the joining probabilities right for the branching walk, whose tree weight depends on whole families of children.
+
+%====================================================================
+\section{Ending the spine at a distant site}\label{sec:finite}
+
+Suppose we cut the spine, join the two pieces at different particles,
+and follow the new path. Its length may have changed. Even on a finite
+tree it would therefore be inconvenient to prescribe the generation of
+the endpoint. We prescribe its \emph{site} instead, and count every
+visit there. We first check that the count is finite and that particles
+in a fixed box are unlikely to come from very late bushes.
+
+\subsection{How many particles visit a box?}\label{sec:notation}
+From now on $d\ge5$. Use the \defn{maximum norm}
+$|x|=\max_{1\le j\le d}|x_j|$ and write $Q_r(z)=\{x\in\Z^d:|x-z|\le r\}$
+for the \defn{cube} of radius $r$ centred at $z$, with $Q_r=Q_r(0)$.
+Positive constants $c,C$ may change at each occurrence and depend only
+on $d$ and $p$ unless indicated. We write $a\asymp b$ when $cb\le a\le Cb$.
+
+Let $\PP_x$ denote the law of simple random walk $(W_n)_{n\ge0}$ on
+$\Z^d$ started at $x$. Its \defn{transition probabilities} are
+$P^n(x,y)=\PP_x(W_n=y)$, with $P=P^1$. Its \defn{Green function}
+\[
+                      G(x,y)=\sum_{n\ge0}P^n(x,y)
+\]
+is the mean number of visits to $y$. For completeness we derive the estimates
+(see also \cite{ll})
+\begin{equation}\label{eq:green}
+ P^n(x,y)\le C n^{-d/2}e^{-c|x-y|^2/n}\quad(n\ge1),
+ \qquad G(x,y)\asymp(1+|x-y|)^{2-d}.
+\end{equation}
+
+To see the first bound without the exponential, condition on how often
+the walk chooses each coordinate. The coordinates are then independent
+one-dimensional walks. Except on an event of probability $Ce^{-cn}$,
+each has taken at least $n/(2d)$ steps, by a binomial tail bound.
+Stirling's formula bounds each point probability by $Cn^{-1/2}$.
+To recover the exponential, split the walk into two nearly equal parts.
+At least one displacement has norm at least $|x-y|/2$. For this part
+use the exponential tail bound for sums of bounded independent steps
+in each coordinate, and for the other use the point probability bound.
+Summing the result over $n$ gives the upper bound on $G$. Indeed, with
+$r=1+|x-y|$, times $n\ge r^2$ contribute at most $Cr^{2-d}$ and the
+ranges $2^{-j-1}r^2<n\le2^{-j}r^2$ give a convergent geometric sum
+after the exponential factor is included.
+
+For the reverse bound, suppose $|x-y|\le\sqrt n$ and $n$ has the parity
+of the lattice distance from $x$ to $y$. With probability bounded below
+for large $n$, each coordinate is chosen at least $n/(2d)$ times in
+the first $n-d$ steps. Use the last $d$ coordinate choices to correct
+the parities, pairing any unused choices. This costs a factor of at most
+$d^d$. Stirling's lower bound now gives $P^n(x,y)\ge cn^{-d/2}$.
+Sum over the admissible times between $r^2$ and $2r^2$, and adjust the
+constant for bounded $r$.
+
+We multiply kernels as matrices and regard functions as columns, so
+$Pg(x)=\sum_wP(x,w)g(w)$. By \eqref{eq:green},
+\begin{equation}\label{eq:green-convolution}
+ (G^2)(x,y)=\sum_{n\ge0}(n+1)P^n(x,y)
+ \le 2r^2G(x,y)+C\sum_{n>r^2}n^{1-d/2}\le Cr^{4-d}.
+\end{equation}
+In particular $\sum_w G(x,w)^2=(G^2)(x,x)\le C$ by symmetry.
+
+Write $\pord_x$ and $\eord_x$ for probability and expectation for an
+ordinary spatial tree from $x$, and $\Pp_x,\E_x$ for the Kesten tree. We omit
+the subscript
+for a start at $0$. Criticality gives mean
+population one in each generation of an ordinary tree. Given its
+genealogy, the successive sites on the \defn{ancestral line} from the root to any
+given particle have the law of a walk. Hence the expected number of
+generation-$j$ particles whose
+ancestral paths satisfy a specified condition equals the probability
+that $(W_0,\ldots,W_j)$ satisfies it. Two consequences will be useful.
+The mean number of visits to $y$ is $G(x,y)$. Also, if we stop each
+line at its first entrance into a set, the expected number stopped
+by generation $m$ equals the walk's probability of entering by time $m$.
+For the latter assertion, sum over the possible first entrance times.
+
+\begin{lemma}[Mean occupation]\label{lem:volume}
+For the Kesten tree,
+\[
+ \E_x L_y=G(x,y)+\sigma^2(GPG)(x,y)\le C(1+|x-y|)^{4-d},
+ \qquad
+ \E_x\sum_{y\in Q_r(z)}L_y\le Cr^4\quad(r\ge1).
+\]
+\end{lemma}
+\begin{proof}
+The spine gives the first $G$. The mean number of other children at a
+spine particle is $\E\hat\xi_i-1=\E\xi^2-1=\sigma^2$. A child steps
+according to $P$ and its tree contributes $G$. This gives the identity.
+Since $PG=G-I$ with $I$ the identity matrix, \eqref{eq:green-convolution}
+gives the pointwise bound. For the cube, sum in layers about $x$ up to
+distance $r$ and use $Cr^{4-d}$ at its remaining sites.
+\end{proof}
+
+In particular, almost surely every finite box contains only finitely
+many particles of the entire tree. The spatial spine goes to infinity.
+
+\subsection{Leaving one child place empty}
+Fix $z\ne0$. Whenever $Y_n=z$, keep bushes $0,\ldots,n$ and the $n$
+spine steps joining them. At $u_n$ retain the place of the continuing
+child in the ordered family, leaving this \defn{distinguished slot}
+empty. There is no step from $u_n$ in that slot. The path to its owner
+is the \defn{finite spine}. Define a measure $\mu_z$ by counting all
+these choices, so that for a nonnegative function $F$ of the retained
+tree,
+\[
+              \int F\,d\mu_z
+       =\E\sum_{n\ge1}\one_{\{Y_n=z\}} F(\text{tree retained at }n).
+\]
+This measure has mass $G(0,z)$. Figure~\ref{fig:finite} shows an example.
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=.95cm,font=\small,
+  pt/.style={circle,fill=white,draw=black!70,inner sep=0pt,minimum size=4.4pt},
+  spt/.style={circle,fill=black!80,inner sep=0pt,minimum size=5.4pt}]
+\draw[hold] (0,0)--(4,0);
+\draw[branch] (0,0)--(-.25,-.8) (0,0)--(.25,-.8)--(.05,-1.5) (.25,-.8)--(.5,-1.5) (1,0)--(1,-.8) (3,0)--(2.75,-.8) (3,0)--(3.25,-.8)--(3.25,-1.5) (4,0)--(3.8,-.8);
+\draw[branch,densely dotted] (4,0)--(4.55,-.8);
+\foreach \p in {(-.25,-.8),(.25,-.8),(.05,-1.5),(.5,-1.5),(1,-.8),(2.75,-.8),(3.25,-.8),(3.25,-1.5),(3.8,-.8)} \node[pt] at \p {};
+\foreach \i in {0,...,4} \node[spt] at (\i,0) {};
+\node[draw=orange!80!black,densely dotted,line width=.9pt,minimum size=8pt,inner sep=0pt,label=right:{distinguished slot}] at (4.55,-.8) {};
+\node[above] at (0,.05) {$u_0$ at $0$}; \node[above] at (1,.05) {$u_1$}; \node[above] at (2,.05) {$u_2$}; \node[above] at (3,.05) {$u_3$}; \node[above] at (4,.05) {$u_4$ at $z$};
+\end{tikzpicture}
+\caption{A tree counted by $\mu_z$ with $n=4$. The particle $u_4$ has a family of size two, namely one child and the distinguished slot.}
+\label{fig:finite}
+\end{figure}
+
+A particular ordered tree with $m$
+particles and the indicated slot has weight
+\begin{equation}\label{eq:prefix}
+                  (2d)^{-(m-1)}\prod_v p_{k_v},
+\end{equation}
+where $k_v$ is the number of children of $v$, counting the empty slot
+at its owner. Indeed a family of size
+$k$ with a specified continuing child has probability $kp_k/k=p_k$,
+even at the last particle. The slot determines the path to it. Thus
+\eqref{eq:prefix} has no extra factor depending on the path length.
+The same formula, without a slot, gives the probability of an ordinary tree
+with $m$ particles and given steps.
+
+To compare the resulting tree with the infinite one, average over the
+\defn{annulus}
+$D_R=Q_{2R}\setminus Q_R$, for integers $R\ge1$. Put
+\[
+   g_R(x)=\sum_{z\in D_R}G(x,z),\qquad
+   \mathbb P_R=\frac{1}{g_R(0)}\sum_{z\in D_R}\mu_z .
+\]
+Use $\E_R$ for expectation under this probability law. A
+\defn{local record} in a box lists the particles there, their incident
+edges with endpoint positions, and the root and directed spine wherever
+present. It may include independent labels uniform in $[0,1]$. We use the full
+record to justify limits even when we subsequently reveal only part of it.
+
+\begin{lemma}[Local convergence]\label{lem:local}
+In any fixed box the laws of the records under $\mathbb P_R$
+converge to the law under $\Pp$ in \defn{total variation}, meaning that
+the supremum of the absolute differences of event probabilities tends
+to zero.
+Moreover, the particle counts $\nu$ in that box are \defn{uniformly integrable},
+that is, $\sup_R\E_R[\nu\one_{\{\nu>k\}}]\to0$ as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:green}, $g_R(0)\asymp R^2$ and $\sup_x g_R(x)\le CR^2$.
+For fixed $x$, translating $D_R$ by $x$ changes at most $C_xR^{d-1}$
+sites, each at distance comparable to $R$ for large $R$. Consequently
+$g_R(x)/g_R(0)\to1$.
+
+Let $F_i$ be a bounded function of bushes $0,\ldots,i$ and the first $i$ spine
+steps. Show the continuing slot at $u_i$ as empty in either tree, so
+that $F_i$ cannot tell whether the spine ends there. Summing over all
+continuations, including length zero, gives
+\begin{equation}\label{eq:density}
+ \E_R[\one_{\{n\ge i\}}F_i]
+       =\E\left[F_i\,\frac{g_R(Y_i)}{g_R(0)}\right],
+\end{equation}
+where $n$ is the length of the finite spine. For $R>i$ the indicator
+equals one. The density is bounded and tends to one in $L^1$, proving
+total variation convergence for any fixed initial list of bushes.
+
+Now enlarge the box by one lattice step so as to see all incident edges.
+Apply \eqref{eq:density}, by truncation, to the number of particles there from
+each bush $i\ge l$. Uniformly in $R$, the expected sum is at most a
+constant times its expectation for the infinite tree. This tends to zero
+as $l\to\infty$ by Lemma~\ref{lem:volume}. With probability tending to
+one the initial list therefore gives the entire record. Its counts are
+uniformly integrable by the same bounded density, and the omitted counts
+are uniformly small in $L^1$. This proves both assertions.
+\end{proof}
+
+One may also sample extra variables by the same rule from a fixed
+enlargement of the box under both laws. Coupling equal records with the
+same extra randomness preserves the conclusion. In particular, we can
+pass to the limit in any local sum bounded by a constant times the
+number of particles in a fixed box.
+
+%====================================================================
+\section{Cutting and rejoining the spine}\label{sec:stars}
+
+Can we erase a spine edge and give all the possible replacements a simple relative weight? Giving a child to a different parent changes both family sizes. For \defn{binary branching}, where families have zero or two children, the new tree would have probability zero. We first show how to cut without changing any old family size. We then decide what to observe, and finally count the ways to rejoin.
+
+\subsection{Two leaves in place of an edge}\label{sec:paircount}
+Work under $\mu_z$. Take a tree and one of its spine edges $e_i$, from $u=u_i$ at $x$ to $v=u_{i+1}$ at $y$.
+
+\smallskip\noindent\emph{Step 1: cutting.} Delete $e_i$. In the vacated child place of $u$ put a new \defn{leaf}, a particle with no children, at $y$. Attach another new leaf, at $x$, to $v$ (Figure~\ref{fig:bondcut}). We call these two leaves \defn{facing leaves}, because their steps use the same bond in opposite directions.
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ c/.style={circle,draw=teal!65!black,fill=teal!65!black,inner sep=2.3pt},
+ leaf/.style={circle,draw=orange!80!black,fill=orange!45,inner sep=2.3pt},
+ line/.style={line width=.9pt,draw=black!70}]
+\begin{scope}
+ \node[font=\small\bfseries] at (1.6,1.22) {Before the cut};
+ \node[c,label=below:{$u$ at $x$}] (u) at (.65,.25) {};
+ \node[c,label=below:{$v$ at $y$}] (v) at (2.55,.25) {};
+ \draw[line] (-.15,.65)--(u)--(v)--(3.35,.65);
+ \draw[line] (u)--(-.15,-.05); \draw[line] (v)--(3.35,-.05);
+ \node[font=\small,above] at (1.6,.3) {$e$};
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+ \node[font=\small\bfseries] at (1.6,1.22) {The two trees after the cut};
+ \node[c,label=left:{$u$}] (u) at (.65,.55) {};
+ \node[leaf,label=right:{\small leaf at $y$}] (ly) at (2.55,.55) {};
+ \node[leaf,label=left:{\small leaf at $x$}] (lx) at (.65,-.05) {};
+ \node[c,label=right:{$v$}] (v) at (2.55,-.05) {};
+ \draw[line] (u)--(ly); \draw[line] (lx)--(v);
+\end{scope}
+\end{tikzpicture}
+\caption{Deleting the edge $uv$ creates a leaf at $y$ in the piece of the root and a leaf at $x$ in the other piece. Gluing these two leaves restores the edge.}
+\label{fig:bondcut}
+\end{figure}
+
+The piece containing $u$ is an ordered tree $T$ rooted at $0$. We root the other piece at $u_n$, which is at $z$, and call it $U$. How shall we order the children in $U$? The parent--child relation is reversed along the path $u_n,u_{n-1},\ldots,u_{i+1}$, and every particle of this path has one vacant child place. For $u_n$ it is the distinguished slot. For $u_j$ with $j<n$ it is the place formerly occupied by $u_{j+1}$. Put into this place the old parent $u_{j-1}$ if $j>i+1$, and the new leaf at $x$ if $j=i+1$. The side children keep their places (Figure~\ref{fig:reroot}).
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=.95cm,font=\small,>=Stealth,
+  spt/.style={circle,fill=teal!65!black,inner sep=0pt,minimum size=6pt},
+  slot/.style={draw=orange!80!black,densely dotted,line width=.9pt,minimum size=8pt,inner sep=0pt}]
+\begin{scope}
+\node[font=\small\bfseries] at (1.6,1.15) {Second piece, old orientation};
+\foreach \i/\j in {0/1,1/2} \draw[branch,->] (\i,0)--(\i+.9,0);
+\draw[branch,densely dotted,->] (2,0)--(2.85,0);
+\draw[branch] (0,0)--(0,-.75) (1,0)--(.8,-.75) (1,0)--(1.2,-.75) (2,0)--(2,-.75);
+\node[spt,label=above:{$v=u_{i+1}$}] at (0,0) {};
+\node[spt,label=above:{$u_{i+2}$}] at (1,0) {};
+\node[spt,label=above:{$u_n$}] at (2,0) {};
+\node[slot,label=above:{slot}] at (3,0) {};
+\end{scope}
+\draw[->,thick,black!50] (3.65,-.1)--(4.35,-.1);
+\begin{scope}[xshift=8.4cm]
+\node[font=\small\bfseries] at (1.0,1.15) {Rooted at $u_n$};
+\foreach \i in {0,1} \draw[branch,<-] (\i+.1,0)--(\i+1,0);
+\draw[branch,->] (0,0)--(-.88,0);
+\draw[branch] (0,0)--(0,-.75) (1,0)--(.8,-.75) (1,0)--(1.2,-.75) (2,0)--(2,-.75);
+\node[spt,label=above:{$v$}] at (0,0) {};
+\node[spt,label=above:{$u_{i+2}$}] at (1,0) {};
+\node[spt,label=above:{root at $z$}] at (2,0) {};
+\node[bud,label=above:{leaf at $x$}] at (-1,0) {};
+\end{scope}
+\end{tikzpicture}
+\caption{Rooting the second piece at $u_n$ when $n=i+3$. Arrows point from parent to child. Along the path every particle loses one child and gains another in the same place. Family sizes do not change.}
+\label{fig:reroot}
+\end{figure}
+
+\smallskip\noindent\emph{Step 2: gluing.} To undo the cut, let $T$, $U$ and a pair of facing leaves be given, and remove both leaves. In $U$ move the vacancy up to the root, placing each parent in the vacant place of its child. The last vacancy, at $z$, becomes the distinguished slot. Attach the former parent $v$ of the second leaf in the place vacated by the first. This recovers the ordered tree and the cut edge uniquely, even when several children occupy the same site. So \emph{trees with a distinguished slot and a chosen spine edge correspond one-to-one to pairs $(T,U)$ with a chosen pair of facing leaves.}
+
+\smallskip\noindent\emph{Step 3: comparing weights.} Every old family size is unchanged. We have added two leaves and replaced one step by two, and reversing a step leaves its probability unchanged. By \eqref{eq:prefix}, the joint weight of $T,U$ under the product law of two independent ordinary trees is therefore
+\begin{equation}\label{eq:leafweight}
+       \frac{p_0^2}{2d}\ \times\
+       \text{the weight of the original tree under $\mu_z$}.
+\end{equation}
+
+\subsection{Which connections shall we reveal?}
+The preceding operation preserves more than the family sizes.
+Retain the root and every particle with at least one child, calling
+each a \defn{star}. Count the distinguished slot as a child in this
+definition. At a star keep one \defn{terminal} for each incident tree
+edge, pointing along the corresponding bond towards the other endpoint.
+The site it points to is its \defn{tip}. The empty slot has no terminal
+(Figure~\ref{fig:stars}).
+Give the stars and terminals distinct \defn{names} by assigning independent
+uniform numbers in $[0,1]$ to them. Forget which terminal led to the
+parent, and forget the order of the children. A tree edge between two stars
+gives a pair of terminals on the same bond, called a \defn{true pair}. The
+other terminals point to leaves.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  st/.style={circle,fill=teal!65!black,inner sep=0pt,minimum size=6pt},
+  lf/.style={circle,draw=black!60,fill=white,inner sep=0pt,minimum size=5pt},
+  tm/.style={->,line width=1.1pt,orange!80!black}]
+\node[font=\small\bfseries] at (1.6,2.1) {A tree};
+\node[st,label=left:{\small root}] (r) at (1.6,1.5) {};
+\node[st] (a) at (.6,.6) {}; \node[lf] (b) at (2.6,.6) {};
+\node[lf] (c) at (.1,-.3) {}; \node[lf] (d) at (1.1,-.3) {};
+\draw[line width=.8pt] (r)--(a)--(c) (a)--(d) (r)--(b);
+\draw[->,thick,black!50] (3.3,.6)--(4.3,.6);
+\node[font=\small\bfseries] at (6.6,2.1) {Stars with terminals};
+\node[st] (R) at (6.6,1.5) {}; \node[st] (A) at (5.6,.6) {};
+\draw[tm] (R)--($(R)!.42!(A)$); \draw[tm] (R)--($(R)!.42!(7.6,.6)$);
+\draw[tm] (A)--($(A)!.42!(R)$); \draw[tm] (A)--($(A)!.42!(5.1,-.3)$); \draw[tm] (A)--($(A)!.42!(6.1,-.3)$);
+\node[font=\small,align=left,anchor=west] at (8.1,1.2) {Stars are filled dots.};
+\node[font=\small,align=left,anchor=west] at (8.1,.6) {Each arrow points along\\ the recorded bond.};
+\end{tikzpicture}
+\caption{Each star keeps a terminal for every incident edge. An edge to a leaf
+gives one terminal, and an edge between stars gives two. The arrows record
+directions in space.}
+\label{fig:stars}
+\end{figure}
+
+The edge we cut gave one terminal at $x$ pointing to $y$ and another
+at $y$ pointing to $x$. After cutting we still have these same two
+terminals, now pointing to leaves. In fact all stars and terminals
+keep their sites, directions and names, including along the path where
+we changed the root. Thus a possible join can be specified by a pair of
+\defn{opposite terminals}, one in each direction on the same bond.
+
+If we revealed the true pairs, we would know the tree and could not exchange
+anything. If we revealed only the terminals, any two opposite terminals might
+be a true pair, and a bond with $N$ terminals would carry up to $N^2/4$ possible edges.
+We choose a middle way. To the true pairs we add random false pairs, so that
+each terminal lies in at most one pair, and we do not tell which pairs are
+true (Figure~\ref{fig:match}).
+
+A \defn{matching} is a collection of opposite pairs in which no
+terminal is used twice. We want
+the chance of adding a specified available pair to be independent of how
+many pairs we were already required to keep. With $N$ terminals a
+single one may have $N-1$ possible partners. Since it can have only one
+partner in a matching, a common probability can be at most $1/(N-1)$
+in this case. A constant times $1/N$ will do.
+
+\begin{lemma}[Adding pairs]\label{lem:match}
+Given $N\ge2$ terminals on a bond, there is a random matching $M$ of
+opposite terminals such that for every prescribed matching $m$,
+\[
+                 \Pp(m\subseteq M)=q^{|m|},\qquad q=\frac1{4N}.
+\]
+\end{lemma}
+\begin{proof}
+We give the inclusion--exclusion argument behind this case of Shearer's
+construction \cite{shearer85}; see also \cite{shearer}. For a subset $S$ of the terminals put
+$\mathsf Z(S)=\sum_m(-q)^{|m|}$, summing over all matchings on $S$, including
+the empty one. For $v\in S$, separate the matchings according to
+whether $v$ is paired. This gives
+\[
+ \mathsf Z(S)=\mathsf Z(S\setminus\{v\})-
+       q\!\!\sum_{\substack{w\in S\\w\text{ opposite }v}}
+                     \mathsf Z(S\setminus\{v,w\}).
+\]
+Starting with $\mathsf Z(\varnothing)=1$, induction gives
+$\mathsf Z(S)\ge \mathsf Z(S\setminus\{v\})/2>0$. Indeed, each summand is at most
+$2\mathsf Z(S\setminus\{v\})$ and $2qN=1/2$.
+
+For the full set $S$ give $m$ mass $q^{|m|}\mathsf Z(S\setminus V(m))$, where
+$V(m)$ denotes its used terminals. Summing these masses over matchings
+containing a prescribed $m_0$ leaves just $q^{|m_0|}$, since each
+nonempty collection of $j$ extra pairs contributes $q^j\sum_i\binom ji(-1)^i=0$. Taking $m_0$ empty gives total mass one.
+\end{proof}
+
+Let $N_b$ count the terminals on $b$. Independently on each bond
+sample the matching of Lemma~\ref{lem:match}, \emph{conditioned to
+contain all true pairs}, and call it $M_b$. For $N_b<2$ use the empty matching.
+If $f$ is an available opposite pair disjoint from the prescribed
+matching $m$, its chance of inclusion is
+\begin{equation}\label{eq:condmatch}
+       \Pp(f\in M_b\mid m\subseteq M_b)=\frac{q^{|m|+1}}{q^{|m|}}
+                                      =\frac1{4N_b}.
+\end{equation}
+Each pair in the enlarged matching is a \defn{candidate edge} $f$ between
+its stars. We call $b$ its \defn{projection}, written $\pi(f)=b$, and
+give $f$ conductance $c_f=4N_b$, the reciprocal of the probability in
+\eqref{eq:condmatch}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.83cm]
+\node[font=\small\bfseries] at (2.35,1.12) {Terminals on $b=\{x,y\}$};
+\node[font=\small,below] at (0,-.93) {at $x$};\node[font=\small,below] at (4.7,-.93) {at $y$};
+\draw[branch] (0,.62)--(4.7,.62) (0,.04)--(4.7,-.68);
+\draw[candidate] (0,-.68)--(4.7,.04);
+\foreach \x in {0,4.7} \foreach \y in {.62,.04,-.68} \node[core] at (\x,\y) {};
+\draw[branch] (6.1,.34)--(7.12,.34); \node[right,font=\small] at (7.2,.34) {true pair};
+\draw[candidate] (6.1,-.36)--(7.12,-.36); \node[right,font=\small] at (7.2,-.36) {added pair};
+\end{tikzpicture}
+\caption{Three candidate edges above a single bond $b$. The solid pairs come
+from tree edges and the dashed one was added. All three will look alike after
+we hide this distinction.}
+\label{fig:match}
+\end{figure}
+
+Our \defn{observation} $\cD$ consists of the named stars with their sites,
+the identity of the root, the terminals with their names and directions,
+and the enlarged matchings. We do not say which pairs are true. The
+observation determines the \defn{star network} of candidate edges.
+The true pairs form a spanning tree, since removing leaves preserves
+the paths between the remaining vertices. The spine is unchanged.
+We also know $H$, since $b\in H$ exactly when $N_b>0$.
+
+Every traversal of $b=\{x,y\}$ has a distinct child at $x$ or $y$ and
+gives at most two terminals. Thus $N_b\le2(L_x+L_y)$, finite almost
+surely by Lemma~\ref{lem:volume}. There are at most $N_b/2$ matched
+pairs on $b$, so
+\begin{equation}\label{eq:pairmass}
+              \sum_{\pi(f)=b}c_f\le2N_b^2\le16(L_x^2+L_y^2).
+\end{equation}
+Allowing every opposite pair at this conductance could cost a further
+factor of $N_b$.
+
+\subsection{Counting the joins}\label{sec:exchange}
+For a spine edge $e$ let $A_e$ be the root side in the tree of true pairs
+after deleting $e$. It consists of stars. Its boundary is taken in the
+\emph{whole} star network. Direct $e$ away from the root.
+
+There are two experiments to compare. In the first, include names and matchings
+in $\mu_z$ and count each choice of a spine edge as in Section~\ref{sec:idea}. In the second,
+take independent ordinary trees $T,U$ from $0,z$ and pool their stars
+and terminals. Name them and sample the enlarged matchings just as
+above, requiring the true pairs within both trees. Only the root at $0$
+is identified as a root in $\cD$. Write $A$ for the stars of $T$ and
+$\eord_{0,z}$ for expectation in this second experiment, including the
+extra randomness. A pair crossing $A$ necessarily uses two terminals
+pointing to leaves, since all the true pairs are already matched.
+
+\begin{proposition}[Counting with two ordinary trees]\label{prop:pair}
+For every nonnegative measurable function $\Phi$ of the observation, the root side
+and an outward joining edge,
+\begin{equation}\label{eq:pairlaw}
+ \int\sum_{e\text{ on the finite spine}}\!\!\!\Phi(\cD,A_e,e)\,d\mu_z
+  =\frac{2d}{p_0^2}\,
+    \eord_{0,z}\left[\sum_{f\in\partial A}c_f\Phi(\cD,A,f)\right].
+\end{equation}
+A forest with no join contributes zero.
+\end{proposition}
+\begin{proof}
+By Steps~1--3 above, before the matchings are chosen, a tree with a chosen spine edge corresponds to a pair $(T,U)$ with a chosen pair of facing leaves, and its weight is larger by the factor $2d/p_0^2$. The correspondence preserves the stars and terminals, and we let it carry along their names.
+
+\smallskip\noindent\emph{Step 4: the matching.} Fix $T,U$, the names, and one pair of facing leaves. Let $f$ be the pair formed by the terminals pointing to these leaves, let $b$ be its bond, and let $m$ be the set of true pairs on $b$ in $T$ and $U$. In the first experiment $f$ is a true pair, so the matching $M_b$ is required to contain $m\cup\{f\}$. In the second it is only required to contain $m$. By Lemma~\ref{lem:match} and \eqref{eq:condmatch}, for every matching $m'$ on $b$,
+\[
+ \Pp\big(M_b=m'\mid m\cup\{f\}\subseteq M_b\big)
+   =\frac{\one_{\{f\in m'\}}}{1/(4N_b)}\,\Pp\big(M_b=m'\mid m\subseteq M_b\big).
+\]
+So the law in the first experiment is obtained from that in the second by the factor $c_f\one_{\{f\in M_b\}}$. The two observations agree, since $\cD$ does not say which pairs are true.
+
+\smallskip\noindent\emph{Conclusion.} Summing over all $T,U$ and all pairs of facing leaves gives $2d/p_0^2$ times the sum of $c_f\Phi(\cD,A,f)$ over the candidate edges $f$ formed by terminals that point to facing leaves. These are exactly the edges of $\partial A$. Indeed, a pair crossing $\partial A$ is not a true pair of $T$ or $U$, and all true pairs are already matched, so its two terminals point to leaves.
+\end{proof}
+
+Fix $\cD$ and $A$. Replace $\Phi(\cD,A,f)$ for each joining edge
+by its average over $\partial A$, with weights proportional to $c_f$.
+This leaves the sum on the right of \eqref{eq:pairlaw} unchanged,
+including the case of no join. By Proposition~\ref{prop:pair} we may
+therefore make precisely this replacement on the finite spine.
+
+\subsection{The exchange identity on the infinite tree}
+For a finite set $A$ of stars let $R(A)$ be the largest norm of a star
+in $A$ or of the tip of one of its terminals. Including the tips ensures
+that if $A$ comes from $T$ after cutting, then $R(A)$ is the largest
+distance of any particle of $T$ from $0$, leaves included.
+
+\begin{proposition}[Exchange identity]\label{prop:starcut}
+On the infinite tree the \defn{exchange identity} holds for every
+nonnegative measurable test $\Phi$,
+\begin{equation}\label{eq:exchange}
+       \E\sum_{e}\Phi(\cD,A_e,e)
+       =\E\sum_e\frac{1}{\kappa(A_e)}
+                    \sum_{f\in\partial A_e} c_f\Phi(\cD,A_e,f),
+\end{equation}
+where both outer sums run over the spine.
+\end{proposition}
+In words, in a sum over all cuts of the spine the deleted edge may be replaced
+by a random edge of the boundary, chosen with probability proportional to its
+conductance.
+
+\begin{proof}
+First take a bounded test depending only on data in a fixed box, and
+keep just the cuts with $R(A_e)\le t$. Average the finite identity over
+$z$ as in $\mathbb P_R$. Each edge counted starts at a different star in
+$Q_t$. For each spine edge starting there, follow the true pairs on the root side
+until this side is exhausted or a terminal points outside $Q_t$.
+In the latter case the edge is not counted. For the others a fixed enlargement
+of the box reveals all the matchings on their boundaries. In particular
+the two sums are local functions of the full record, even though the
+observation itself hides the true pairs.
+
+Each sum is bounded by $\|\Phi\|_\infty$ times the particle count
+in $Q_t$. Lemma~\ref{lem:local} thus proves equality
+in the limit. For fixed $t$ the two sides give finite measures agreeing
+on all events specified in finite boxes. Such events generate the full
+information in the test, so the measures agree. Finally let $t$ increase
+and use monotone convergence.
+\end{proof}
+
+We shall use \eqref{eq:exchange} in conditional form. Say that $A$
+\defn{occurs} if $A=A_e$ for a
+spine edge $e$. The root sides strictly increase along the spine, so
+this edge, denoted by $e(A)$, is unique when it exists. Put
+$\alpha_A=\Pp(A\text{ occurs}\mid\cD)$. For $f\in\partial A$,
+\begin{equation}\label{eq:conditional}
+ \Pp\big(A\text{ occurs},\ e(A)=f\mid\cD\big)
+          =\alpha_A\,\frac{c_f}{\kappa(A)} .
+\end{equation}
+Indeed, in \eqref{eq:exchange} specify the set and the edge and multiply
+by the indicator of any event determined by $\cD$. To make the choice
+of a set unambiguous, list the observed vertices by increasing distance
+from the origin, breaking ties by their names. Finite sets of indices
+in this list and individual edges form countable collections. Thus the
+identities hold simultaneously almost surely. They give no independence
+between different cuts, nor shall we need any.
+
+%====================================================================
+\section{The energy of the mean path}\label{sec:energy}
+
+Fix the observation. For a finite set $A$ containing the root, let
+$i_A$ be the current supported on $\partial A$ sending $c_f/\kappa(A)$
+outwards on each $f\in\partial A$. By \eqref{eq:conditional}, the
+edge that cuts off $A$ contributes $\alpha_A i_A$ to the mean current.
+How do these contributions combine when their supports overlap?
+
+\subsection{A segment of the spine}
+Fix $0\le s<t$. Keep the spine edges for which $s<R(A_e)\le t$.
+There are finitely many possible root sides, since they lie among the
+stars in $Q_t$. Write $J_{s,t}$ for the conditional mean of the signed
+crossings by these edges, given $\cD$. By \eqref{eq:conditional},
+\begin{equation}\label{eq:mean-segment}
+          J_{s,t}=\sum_{A:\,s<R(A)\le t}\alpha_A i_A .
+\end{equation}
+The root sides are nested and $R(A)$ is nondecreasing under inclusion.
+Thus the retained edges form a single segment, possibly empty. For any
+finite set $B$, a nonempty segment from $v$ to $w$ has flux
+$\one_{\{v\in B\}}-\one_{\{w\in B\}}$ out of $B$. Hence
+$\flux_B J_{s,t}\le1$. The point is that $B$ can be a root side from
+a \emph{different} tree consistent with the observation. The segment may
+leave and re-enter $B$ many times.
+
+\begin{lemma}[Energy of a segment]\label{lem:segment}
+Let $J=\sum_A a_A i_A$ be a finite sum over finite sets containing $o$,
+with $a_A\ge0$. If $\flux_A J\le1$ for every set in the sum, then for
+every unit flow $\theta$ from $o$ to infinity,
+\begin{equation}\label{eq:sandwich}
+               \cE(J)\le\sum_A\frac{a_A}{\kappa(A)}\le\cE(\theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any current $J'$, cancellation of the conductances gives
+\begin{equation}\label{eq:pairing}
+        \pair{J}{J'}=\sum_A\frac{a_A}{\kappa(A)}\,\flux_A J'.
+\end{equation}
+Use $J'=J$ for the first inequality. For $J'=\theta$ all the fluxes are one,
+so the middle sum $\Theta$ equals $\pair{J}{\theta}$. If $\cE(\theta)<\infty$,
+Cauchy--Schwarz gives $\Theta^2\le\cE(J)\cE(\theta)\le\Theta\,\cE(\theta)$, as required.
+\end{proof}
+
+For $J=J_{s,t}$ the middle term in \eqref{eq:sandwich} is the
+conditional mean cost of the cuts along the segment,
+\begin{equation}\label{eq:middle}
+ \sum_{A:\,s<R(A)\le t}\frac{\alpha_A}{\kappa(A)}
+ =\E\left[\left.
+       \sum_{e:\,s<R(A_e)\le t}\frac1{\kappa(A_e)}
+          \,\right|\,\cD\right].
+\end{equation}
+If the cuts were disjoint, the right inequality in \eqref{eq:sandwich} would follow
+from the Nash-Williams inequality. Here the exchange identity takes the place of
+disjointness.
+
+\subsection{How far can an ordinary tree reach?}\label{sec:ancestors}
+To average \eqref{eq:middle} we shall return to the finite spine
+and use \eqref{eq:pairlaw} with a factor $1/\kappa(A)$. The entire sum over
+joins then reduces to the indicator that \emph{some} join is possible.
+For this to happen, the tree from $z$ must reach a cube containing the
+tree from $0$. We need to know how large the latter can be, and how
+likely the former is to get there.
+
+The \defn{radius} $\rad T$ of an ordinary tree $T$ is the largest
+distance of any particle from its starting site.
+
+\begin{lemma}[Survival and radius]\label{lem:radius}
+For $n\ge0$ and $r\ge1$,
+\[
+     \pord_0(Z_n>0)\le C/(n+1),\qquad
+     \pord_0(\rad T\ge r)\le C/r^2.
+\]
+\end{lemma}
+\begin{proof}
+Recall $q_n=\pord_0(Z_n>0)$ and put $a=\Pp(\xi\ge2)>0$. For $0\le t\le1$,
+$(1-t)^k-1+kt\ge t^2$ for $k\ge2$, by equality at two and monotonicity
+in $k$. Applying this to the survival recursion
+(see also \cite[Section~I.9]{an}) gives
+\[
+           q_{n+1}=1-f(1-q_n)\le q_n-aq_n^2 .
+\]
+Thus $1/q_{n+1}\ge1/q_n+a$, proving the first assertion.
+
+For the second, take an integer $r\ge1$ and stop each line of descent
+when it first reaches distance $r$. By Section~\ref{sec:notation}, the
+mean number stopped by time $m=\lfloor r^2/8\rfloor$ is
+$\PP_0(\tau\le m)$, where $\tau$ is the first time $|W_j|=r$.
+The squared Euclidean norm of the walk minus time is a martingale, so
+\[
+      r^2\PP_0(\tau\le m)\le\EE_0\|W_{\tau\wedge m}\|_2^2
+                         =\EE_0(\tau\wedge m)\le m .
+\]
+Write $\omega(r)=\pord_0(\rad T\ge r)$. If the tree reaches distance $2r$,
+either it survives to generation $m$ or one of the particles stopped
+by then has a descendant at distance at least $r$ from it. Each stopped
+particle starts a fresh ordinary tree. Hence
+\[
+           \omega(2r)\le q_m+\PP_0(\tau\le m)\omega(r)
+                     \le Cr^{-2}+\tfrac18 \omega(r).
+\]
+Multiplying by $(2r)^2$ leaves a factor $1/2$ on $r^2\omega(r)$. Iteration
+bounds $r^2\omega(r)$ for powers of two, and monotonicity fills the gaps.
+\end{proof}
+
+\begin{lemma}[Hitting a cube]\label{lem:mass}
+If $d=5$, $r\ge0$ and $|z|\ge4(1+r)$, then
+\[
+                 \pord_z(T\text{ visits }Q_r)\le C(1+r)G(0,z).
+\]
+\end{lemma}
+\begin{proof}
+For $r<1$ bound the probability by the expected number of visits to
+$0$. Otherwise replace $r$ by its integer part. Stop each ancestral line
+on first entering $Q_{2r}$. For the corresponding entrance time $\tau$
+of a walk, the Markov property gives
+\[
+ G(z,0)=\EE_z[\one_{\{\tau<\infty\}}G(W_\tau,0)]
+         \ge cr^{-3}\PP_z(\tau<\infty).
+\]
+Thus at most $Cr^3G(0,z)$ particles are stopped in expectation. Each
+starts at distance at least $r$ from $Q_r$, so the chance that its
+descendants reach $Q_r$ is at most $Cr^{-2}$ by Lemma~\ref{lem:radius}.
+Multiplication leaves just one power of $r$.
+\end{proof}
+
+Zhu \cite[Theorems~1.1, 1.3 and~1.4 in the arXiv version]{zhu-cap}
+proved two-sided estimates for visits to arbitrary finite sets in
+$d\ge5$. For a fixed set $A$ it is shown there that
+$\pord_z(T\text{ visits }A)/G(z,0)$ tends, as $|z|\to\infty$, to the
+\defn{branching capacity} of $A$. For a ball of radius $r\ge1$ this
+capacity is of order $r^{d-4}$. In dimension five these estimates give
+both bounds of order $rG(0,z)$ for $Q_r$ when $|z|\ge4(1+r)$ and
+$r\ge1$. Lemma~\ref{lem:mass} proves the upper bound we need directly.
+
+\subsection{The estimate before projection}
+Use the lexicographic order on sites to orient each bond from the
+smaller endpoint to the larger. Orient a candidate edge in the direction
+of its projection. Write $\rho(b)=\max_{x\in b}|x|$ for the larger
+endpoint norm. Let $J(f)$ be the conditional mean signed crossing of
+$f$ by the entire spine given $\cD$. In sums indexed by $e$ below,
+$e$ runs along the spine.
+
+\begin{proposition}\label{cor:energy}
+In dimension five, for $s\ge0$,
+\begin{equation}\label{eq:starcut}
+ \E\sum_{\rho(\pi(f))>s}\frac{J(f)^2}{c_f}
+ \ \le\ \E\sum_{e:\,R(A_e)>s}\frac1{\kappa(A_e)}
+ \ \le\ \frac{C}{1+s}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take expectations in \eqref{eq:sandwich} with \eqref{eq:mean-segment}
+and \eqref{eq:middle}. Whenever the spine uses $f$, the terminal on the
+root side records both endpoints of $\pi(f)$. Hence on edges with
+$\rho(\pi(f))>s$ the current $J_{s,t}(f)$ tends to $J(f)$ as
+$t\to\infty$, by conditional bounded convergence. Each candidate edge
+is used at most once by the spine. Fatou's lemma gives the first bound.
+
+For the second, return to the finite spine and use
+$\Phi(\cD,A,f)=\one_{\{s<R(A)\le t\}}/\kappa(A)$ in \eqref{eq:pairlaw}.
+On the right the sum is one if $s<\rad T\le t$ and the trees have a
+join, and zero otherwise. A join requires $U$ to visit $Q_{\rad T}$.
+For $|z|\ge4(1+t)$, conditioning on $T$ and applying
+Lemma~\ref{lem:mass} bounds the right side of \eqref{eq:pairlaw} by
+\[
+ C G(0,z)\,\eord_0\!\left[(1+\rad T)\one_{\{\rad T>s\}}\right]
+       \le \frac{C'G(0,z)}{1+s}.
+\]
+For the last step, add $(1+s)\pord_0(\rad T>s)$ to the integral
+of the tail from $s$ to infinity and apply Lemma~\ref{lem:radius}. Average over
+$z\in D_R$ and divide by
+$g_R(0)$. For fixed $t$ the sums are local and bounded by the number
+of stars in $Q_t$, just as in Proposition~\ref{prop:starcut}, since
+$\kappa(A_e)\ge1$. Let $R\to\infty$ by Lemma~\ref{lem:local} and then
+$t\to\infty$ by monotone convergence.
+\end{proof}
+
+\section{A flow on the trace in dimension five}\label{sec:spread}
+
+Throughout this section $d=5$. Why not simply add the currents carried
+by the edges above each bond? This does give a unit flow on $H$, but
+Cauchy--Schwarz only gives us
+\begin{equation}\label{eq:direct}
+   \left(\sum_{\pi(f)=b}J(f)\right)^2
+       \le \left(\sum_{\pi(f)=b}c_f\right)
+                  \sum_{\pi(f)=b}\frac{J(f)^2}{c_f}.
+\end{equation}
+The first factor is the difficulty. Our bound \eqref{eq:pairmass}
+involves the \emph{squares} of local times. Even the number of side
+children at one spine vertex may have infinite second moment.
+
+Fortunately it is unlikely that a small region receives very many
+visits \emph{and} some prescribed bond there is missed. Where all the
+bonds are present we can spread the path over many of them.
+We first construct the new path. The calculation of its energy will
+tell us exactly which estimate on the local times is needed.
+
+\subsection{Moving neighbouring sites together}\label{sec:moving}
+Call a lattice bond \defn{missing} if it is absent from $H$, and let
+$\Miss$ be the set of endpoints of missing bonds. Write
+$\dist(x,\Miss)=\inf_{y\in\Miss}|x-y|$, with value $\infty$ if $\Miss$ is
+empty. Fix $0<\gamma<1$, to be chosen below, and put
+\[
+     h(x)=\min\{\lfloor |x|^\gamma\rfloor,\dist(x,\Miss)\},
+            \qquad \hb(x)=1+h(x).
+\]
+The first bound on $h$ keeps the displacement small compared with the
+distance from the origin. The second keeps the path inside $H$.
+Both bounds change by at most one between sites at maximum-norm
+distance one, so $|h(x)-h(y)|\le|x-y|$ for all $x,y$.
+
+Choose a \emph{single} independent uniform vector $Z$ in $[0,1)^5$.
+Move each site $x$ to
+\begin{equation}\label{eq:shift}
+                    \phi_Z(x)=x+\lfloor h(x)Z/4\rfloor,
+\end{equation}
+taking integer parts coordinatewise. For each bond $b$ of $H$ in its
+reference orientation $x\to y$, join $\phi_Z(x)$ to $\phi_Z(y)$ by
+changing coordinates in order, one unit at a time. This is the
+\defn{replacement path} for $b$. For a traversal from $y$ to $x$ use
+the very same path in reverse. If the images coincide take the empty
+path. Figure~\ref{fig:shift} illustrates the rule.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1.02cm,>=Stealth,font=\small]
+ \draw[step=1,draw=black!14] (-.3,-.24) grid (3.36,2.30);
+ \draw[hold,->] (0,0)--(1,0);
+ \draw[candidate,->] (.04,.06)--(.95,.95);
+ \draw[candidate,->] (1.06,.06)--(2.94,1.94);
+ \draw[freeedge,->] (1,1)--(2,1)--(3,1)--(3,2);
+ \node[bud,label=below:{$x$}] at (0,0) {};
+ \node[bud,label=below:{$y$}] at (1,0) {};
+ \node[core,label=above left:{$\phi_Z(x)$}] at (1,1) {};
+ \node[core,label=above:{$\phi_Z(y)$}] at (3,2) {};
+ \node[core] at (2,1) {}; \node[core] at (3,1) {};
+ \node[align=left,anchor=west] at (4.45,1.78) {$h(x)=11,\quad h(y)=12$\\[3pt]
+   $Z_1=Z_2=0.70,\quad Z_3,Z_4,Z_5<1/3$};
+ \draw[hold,->] (4.62,.83)--(5.48,.83);
+ \node[anchor=west] at (5.67,.83) {Original step};
+ \draw[candidate,->] (4.62,.32)--(5.48,.32);
+ \node[anchor=west] at (5.67,.32) {Displacement};
+ \draw[freeedge,->] (4.62,-.19)--(5.48,-.19);
+ \node[anchor=west] at (5.67,-.19) {Replacement path};
+\end{tikzpicture}
+\caption{A step in the first coordinate direction. The offsets in the first two
+coordinates are $(1,1)$ at $x$ and $(2,2)$ at $y$. The new path takes two steps
+in the first direction and one in the second. A return along the same bond uses
+these steps in reverse order.}
+\label{fig:shift}
+\end{figure}
+
+Using the same $Z$ at both ends makes the offsets differ by at most
+one in each coordinate. Hence the path has length at most $1+5=6$.
+If an offset is nonzero then $h(x)\ge4$, and every intermediate site
+lies within distance
+\[
+                         1+(h(x)+1)/4<h(x)
+\]
+of $x$. No such site is an endpoint of a missing bond. If both offsets
+vanish we use $b$ itself. The paths therefore lie in $H$, and consecutive
+ones fit together. Since $\phi_Z(0)=0$ and
+$|\phi_Z(x)|\ge3|x|/4$, replacing the steps of the spatial spine gives
+a path in $H$ from $0$ to infinity.
+
+\subsection{How much current can reach a given bond?}
+For a candidate edge $f$ and a bond $b'$, let $\Tr(f,b')$ be the
+probability over $Z$ that the replacement for $\pi(f)$ uses $b'$.
+Let $\Delta(f,b')$ be the expected signed crossing number on $b'$ when
+$f$ is taken in its reference direction. The path uses each bond at most once,
+so
+\begin{equation}\label{eq:row}
+             |\Delta(f,b')|\le \Tr(f,b'),\qquad \sum_{b'}\Tr(f,b')\le6 .
+\end{equation}
+
+Fix $b'$ with initial site $z$. Suppose $\pi(f)$ goes from $x$ to $y$
+and $\Tr(f,b')>0$. The preceding distance bound and the bound on
+$|h(x)-h(z)|$ imply
+\[
+ |x-z|\le1+(h(x)+1)/4,\qquad \hb(x)\asymp \hb(z),
+             \qquad x,y\in Q_{5\hb(z)}(z).
+\]
+For example, $\hb(x)\le \hb(z)+1+\hb(x)/4$, which gives the needed upper
+bound on $\hb(x)$. The lower bound is similar. To reach $b'$ the image $\phi_Z(x)$ must be within
+six steps of $z$. The probability of any single image is at most
+$C\hb(x)^{-5}$, by multiplying the five coordinate bounds in
+\eqref{eq:shift}. Thus $\Tr(f,b')\le C\hb(z)^{-5}$.
+Summing \eqref{eq:pairmass} over the possible input bonds, each site
+being incident to at most ten of them, gives
+\begin{equation}\label{eq:column}
+           \sum_f c_f \Tr(f,b')
+         \le C\hb(z)^{-5}\sum_{w\in Q_{5\hb(z)}(z)}L_w^2 .
+\end{equation}
+
+All contributing steps start in the deterministic cube $Q_{5(1+|z|)}(z)$.
+The mean number of spine visits there is finite. We may therefore take
+the conditional mean of the signed crossings of the displaced path,
+given $\cD$, averaging over both the hidden spine and $Z$. Call this
+current $\theta$. It is a unit flow on $H$ by Section~\ref{sec:paths}.
+The convention on reversing paths gives
+\[
+                \theta(b')=\sum_f J(f)\Delta(f,b').
+\]
+Indeed a reverse traversal contributes precisely the negative of the
+forward contribution. Cauchy--Schwarz now takes the form
+\begin{equation}\label{eq:displaced}
+ \theta(b')^2\le
+     \left(\sum_f c_f\Tr(f,b')\right)
+     \left(\sum_f \Tr(f,b')\,\frac{J(f)^2}{c_f}\right).
+\end{equation}
+By \eqref{eq:row} summing the second factor over $b'$ costs at most six
+times the energy before projection. For the first factor, write $j=\hb(z)$.
+Formula~\eqref{eq:column} shows the gain from averaging over order
+$j^5$ sites. If a nearby
+missing bond limits the displacement, we will show that, up to logarithms, the sum of
+squares there is at most of order $j^6$. This leaves a cost
+of order $j$. When the bound $|z|^\gamma$ limits the displacement, we
+shall estimate $\theta$ directly by counting visits of the spatial spine.
+
+\subsection{Visits near a missing bond}\label{sec:rounds}
+For an ordinary tree let $\ell_y$ count visits to $y$. We need just
+two moments, the second to show that the probability of a visit is
+comparable to the expected number of visits.
+
+\begin{lemma}[Visits to a site]\label{lem:point}
+For $d>4$ we have $\eord_x\ell_y^2\le CG(x,y)$ and
+$cG(x,y)\le\pord_x(\ell_y>0)\le G(x,y)$.
+\end{lemma}
+\begin{proof}
+Put $g(x)=G(x,y)$. First,
+\begin{equation}\label{eq:gg}
+              G(g^2)(x):=\sum_w G(x,w)g(w)^2\le Cg(x).
+\end{equation}
+When $|x-w|\ge|x-y|/2$, bound $G(x,w)$ by $Cg(x)$ and sum $g(w)^2$.
+Otherwise $|w-y|\ge|x-y|/2$, so bound one $g(w)$ by $Cg(x)$ and
+sum $G(x,w)g(w)$. Both sums are bounded by \eqref{eq:green-convolution}.
+
+Count ordered pairs of visits. If one particle is an ancestor of the
+other, including equality, their mean number is at most $2g(x)g(y)$.
+Otherwise sum over the site $w$ of their last common ancestor. At that
+particle there are on average $\E[\xi(\xi-1)]=\sigma^2$ ordered pairs
+of distinct children, whose trees give independent visits. These pairs
+therefore contribute
+\[
+              \sigma^2\sum_w G(x,w)(Pg(w))^2
+                    \le \sigma^2G(g^2)(x).
+\]
+This proves the second moment bound. The two probability estimates
+follow from $\eord_x\ell_y=g(x)$ by Cauchy--Schwarz and Markov's
+inequality, respectively.
+\end{proof}
+
+Say a cube contains a bond if it contains both endpoints. For a vector
+$v=(v_x)_{x\in Q}$ use the norm $\|v\|_Q=(\sum_{x\in Q}v_x^2)^{1/2}$.
+
+\begin{lemma}[Visits near a missing bond]\label{lem:hole}
+Let $Q=Q_r(z)$ in dimension five, $r\ge1$, and fix a bond $b$ in $Q$.
+For $t\ge1$,
+\begin{equation}\label{eq:hole}
+        \Pp(b\text{ is missing},\ \|L\|_Q>tr^3)\le Ce^{-ct}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We shall explore the trees a little at a time. At each stage we want
+a good chance either of finding $b$ or of finishing the exploration
+before accumulating too many visits.
+
+\smallskip\noindent\emph{One ordinary tree.}
+Write $\psi_b(x)$ for its probability of traversing $b$ when started at $x$.
+Fix an endpoint $y$ of $b$. Examine particles in order of generation.
+At the first visit to $y$ the offspring of the visiting particle are
+still unexamined. With probability $(1-p_0)/(2d)$ its first child
+exists and takes the desired step. Thus
+$\psi_b(x)\ge c(1+|x-y|)^{-3}$ by Lemma~\ref{lem:point}. We claim that
+\begin{equation}\label{eq:round}
+       \|\eord_x\ell\|_Q\le Cr^3\psi_b(x),\qquad
+       \eord_x\|\ell\|_Q^2\le Cr^6\psi_b(x).
+\end{equation}
+If $|x-z|\le4r$ then $\psi_b(x)\ge cr^{-3}$. The first left side is
+bounded by $(\sum_wG(x,w)^2)^{1/2}\le C$ and the second by
+$C\sum_{w\in Q}G(x,w)\le Cr^2$. If $|x-z|>4r$, every $w\in Q$ has
+$G(x,w)\le C\psi_b(x)$. The bounds now follow from $|Q|\le Cr^5$ and
+Lemma~\ref{lem:point}.
+
+\smallskip\noindent\emph{A finite forest.}
+Start independent ordinary trees at an arbitrary finite list of sites
+$x_i$, allowing repetitions. Put $\Sigma=\sum_i \psi_b(x_i)$. The probability
+that they all avoid $b$ is at most $e^{-\Sigma}$. For their total visit
+vector $V$, independence and \eqref{eq:round} give
+\[
+ \E\|V\|_Q^2
+ \le \sum_i\eord_{x_i}\|\ell\|_Q^2+
+          \left(\sum_i\|\eord_{x_i}\ell\|_Q\right)^2
+ \le Cr^6(\Sigma+\Sigma^2).
+\]
+Thus if $1\le \Sigma\le2$ we have both a fixed chance of a hit and a
+second moment bound on scale $r^3$.
+
+Fix a constant $\lambda\ge1$ to be chosen below. List the unexamined
+particles, initially the roots. To begin a \defn{round}, select particles
+in a fixed order until the sum of their $\psi_b$'s first reaches one or
+the list runs out. This sum is at most two. Explore the selected trees
+one particle at a time, counting a visit when processing a particle
+and then revealing its children and their steps. Stop altogether on
+traversing $b$. Otherwise end the round when the selected trees are
+exhausted or the norm of the visits \emph{in this round} reaches $\lambda r^3$.
+In the latter case return all unexamined particles to the list. Given
+their positions their descendant trees are still fresh and independent.
+
+Condition on the past at the start of a round. The probability of
+reaching the threshold is at most $C/\lambda^2$ by the second moment bound
+for the full selected trees. If they are exhausted and the list is still
+nonempty, selection must have reached a sum of at least one. The
+probability of this outcome without a hit is at most $e^{-1}$. Choose
+$\lambda$ large enough that $C/\lambda^2+e^{-1}\le1/2$. Thus the chance of starting
+another round without a hit is at most $1/2$.
+
+One visit increases the norm by at most one. By the triangle inequality,
+on avoidance a total norm exceeding $k(\lambda r^3+1)$ requires at least
+$k+1$ rounds, with probability at most $2^{-k}$. This proves the
+exponential bound uniformly in the initial list.
+
+\smallskip\noindent\emph{The infinite tree.}
+Condition on the spatial spine, the numbers of side children and their
+initial steps. Use the forest estimate on the side trees from the
+first $m$ bushes, ignoring the initial steps to their roots. Avoidance
+by the entire tree implies avoidance by this forest. The partial visit
+norms increase to the norm for all the side trees, so we may let
+$m\to\infty$.
+
+For the spine's own visits, condition only on its sites. At each visit
+to $Q$ there is independently a probability at least $cr^{-3}$ that a
+side tree traverses $b$. Indeed $\Pp(\hat\xi_i\ge2)>0$, and its first
+side child is within $2r+1$ of either endpoint of $b$. Thus the probability of more than
+$tr^3$ spine visits and no hit is at most $e^{-ct}$. The norm of the
+spine visits is at most their number. Apply the two bounds with $t/2$
+and use the triangle inequality, adjusting constants for bounded $t$.
+\end{proof}
+
+\subsection{Choosing the displacement scale}
+Let $\mathcal S_R$ be the \defn{shell} of bonds whose initial site $z$
+in the reference orientation has $R\le|z|<2R$. Put
+$m=\lceil R^\gamma\rceil$, so $\hb(z)\le3m$ on the shell. We may extend
+$\theta$ by zero to all bonds outside $H$.
+
+\begin{proposition}[Energy in a shell]\label{prop:unit-energy}
+For $R\ge2$ the displaced path satisfies
+\begin{equation}\label{eq:balance}
+         \E\sum_{b'\in\mathcal S_R}\theta(b')^2
+             \le C\left(\frac{R^2}{m^3}+\frac{m\log^2 R}{R}\right),
+\end{equation}
+where $C$ may also depend on $\gamma$.
+\end{proposition}
+\begin{proof}
+Let $V_z$ count the visits of the spatial spine to $Q_{15m}(z)$.
+From any starting site its mean is at most $Cm^2$ by \eqref{eq:green}.
+Order the $k$ visit times in a product, allowing ties. After the first
+time, each further sum costs at most $Cm^2$ by the Markov property.
+Thus
+\begin{equation}\label{eq:walkmom}
+          \E V_z^k\le k!(Cm^2)^{k-1}\E V_z,\qquad k\ge1.
+\end{equation}
+Every step contributing to $b'$ starts in this cube. Given the tree
+and the matchings, each such step has probability at most $C\hb(z)^{-5}$
+of using $b'$. Linearity of expectation, valid although all the steps
+use the same $Z$, gives
+\begin{equation}\label{eq:visit-k}
+              |\theta(b')|\le C\hb(z)^{-5}\E[V_z\mid\cD].
+\end{equation}
+
+\smallskip\noindent\emph{Bonds with $\hb(z)\ge m$.}
+Apply conditional Jensen to \eqref{eq:visit-k} and sum. By
+\eqref{eq:walkmom} their expected energy is at most
+\[
+ Cm^{-10}\sum_{z\in Q_{2R}}\E V_z^2
+     \le Cm^{-8}\sum_{z\in Q_{2R}}\E V_z
+     \le Cm^{-3}R^2.
+\]
+Indeed each spine visit to $Q_{2R+15m}$ figures in at most $Cm^5$
+of the counts, and the mean total number of visits there is at most
+$CR^2$. This proves the first term of \eqref{eq:balance}.
+
+\smallskip\noindent\emph{Bonds with $\hb(z)<m$.}
+Here $h(z)<\lfloor |z|^\gamma\rfloor$, so an endpoint of a missing bond
+is at distance $h(z)$ from $z$. Both endpoints lie in $Q_{5\hb(z)}(z)$.
+By Lemma~\ref{lem:hole}, outside an event of probability at most
+$CR^{-30}$ we have
+\[
+ Q_{5j}(z)\text{ contains a missing bond}\quad\Longrightarrow\quad
+        \sum_{w\in Q_{5j}(z)}L_w^2\le Cj^6\log^2 R
+\]
+simultaneously for all $z$ in the shell and integers $1\le j<m$.
+Indeed there are at most $CR^5m^6$ choices of centre, radius and bond,
+so it suffices to take $t$ a large multiple of $\log R$ in \eqref{eq:hole}.
+
+On this event of high probability, \eqref{eq:column} bounds the first
+factor in \eqref{eq:displaced} by $C\hb(z)\log^2 R\le Cm\log^2 R$.
+For large $R$ each contributing input bond has $\rho(\pi(f))>R/3$,
+since $15m=o(R)$. Interchanging the sums and using \eqref{eq:row},
+the energy on these bonds is at most
+\[
+           Cm\log^2 R\sum_{\rho(\pi(f))>R/3}\frac{J(f)^2}{c_f}.
+\]
+Its expectation is at most $Cm\log^2 R/R$ by
+Proposition~\ref{cor:energy}.
+
+On the exceptional event we return to the spine. By
+\eqref{eq:visit-k} and \eqref{eq:walkmom},
+$\E \theta(b')^4\le C\E V_z^4\le Cm^8$. Cauchy--Schwarz bounds the
+exceptional contribution in expectation by $CR^5m^4 R^{-15}$,
+which is absorbed in \eqref{eq:balance}. The same moment bound handles
+the finitely many small radii.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flow} and of Theorem~\ref{thm:main} for $d=5$]
+The two powers of $R$ in Proposition~\ref{prop:unit-energy} are $2-3\gamma$ and
+$\gamma-1$. Equating them gives $\gamma=3/4$, for which both are
+$-1/4$. Summing over $R=2,4,8,\ldots$ costs at most
+$C\sum_{j\ge1} j^2 2^{-j/4}<\infty$. The remaining bonds have finite
+second moments by the same visit estimate. Consequently
+\[
+         \E\,\Reff^H(0,\infty)\le \E\sum_{b'}\theta(b')^2<\infty .
+\]
+Thus $\theta$ has finite mean energy, which is Theorem~\ref{thm:flow}. In particular its
+energy is almost surely finite, and Lemma~\ref{lem:thomson} proves transience.
+\end{proof}
+
+%====================================================================
+\section{A network that carries every flow on the trace}\label{sec:col}
+
+We turn to $d\ge6$. In dimension five we started with a path in the
+star network and made a path in $H$. Why is it hard to go back? At a
+site of $H$ a walker may arrive along a bond drawn by one particle and
+leave along a bond drawn by an unrelated particle. These particles
+may be far apart in the star network.
+
+For recurrence we want a network to which \emph{every} flow on $H$ can
+be transferred without increasing its energy. We also want to be able
+to join the two parts of a cut by any edge of this larger network.
+We shall achieve both aims by grouping neighbouring sites in pairs.
+
+\subsection{Contracting parts of the tree}
+Write $\mathbf e_j$ for the $j$th coordinate vector. Partition $\Z^d$
+into the pairs
+\[
+                 \{x,x+\mathbf e_1\},\qquad x_1\text{ even},
+\]
+called \defn{dimers}. Keep for a moment only the genealogical edges
+whose endpoints lie in the same dimer. Each connected component of the
+resulting forest, including a possible isolated particle, is a
+\defn{colony}. A colony is finite by Lemma~\ref{lem:volume}. Even particles at
+one site can be in different colonies (Figure~\ref{fig:colonies}).
+Shrink each colony to one vertex and give it an independent uniform
+name in $[0,1]$. The \defn{contracted tree} has a unique infinite ray,
+obtained from the spine by skipping the steps inside dimers.
+
+Form a network $\Gamma$ on these vertices. For every two colonies in
+different dimers put one edge of conductance one between them for
+\emph{each lattice bond joining the dimers}. Keep the bond as part of
+the edge's identity. We do this even if the colonies have no particle
+at one or both endpoints. There are at most two such bonds per pair of
+dimers. The contracted tree is a spanning tree of $\Gamma$, which is
+locally finite by Lemma~\ref{lem:volume}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \r/\s in {0/2.2,2.7/4.9,6.9/9.1,9.6/11.8}
+  \fill[teal!7,rounded corners=5pt] (\r,-.50) rectangle (\s,1.60);
+\node[above] at (2.45,1.66) {Particles in two dimers};
+\node[above] at (9.35,1.66) {Colonies in $\Gamma$};
+\coordinate (a) at (.65,.17); \coordinate (aa) at (.65,1.05);
+\coordinate (b) at (1.68,.17); \coordinate (c) at (3.80,.17);
+\draw[hold] (a)--(aa);
+\draw[branch] (a) .. controls (1.48,1.44) and (3.15,1.20) .. (c);
+\draw[branch] (b)--(c);
+\node[dot,label=below:{$a$}] at (a){};
+\node[dot,label=left:{$a'$}] at (aa){};
+\node[dot,label=below:{$b$}] at (b){};
+\node[dot,label=below:{$c$}] at (c){};
+\draw[->,thick,black!60] (5.25,.55)--(6.53,.55);
+\coordinate (A) at (8,1.06); \coordinate (B) at (8,.06);
+\coordinate (C) at (10.7,.56);
+\draw[branch] (A)--(C)--(B);
+\draw[candidate] (A) to[bend left=21] (C) (B) to[bend right=21] (C);
+\node[core,label=left:{$A$}] at (A){};
+\node[core,label=left:{$B$}] at (B){};
+\node[core,label=right:{$C$}] at (C){};
+\end{tikzpicture}
+\caption{Particles $a,b$ occupy the same site but belong to different
+colonies, $A=\{a,a'\}$ and $B=\{b\}$. Both have an edge to $C=\{c\}$
+along the same lattice bond. The dashed edges represent the other bond
+between the two dimers. Neither tree edge uses it.}
+\label{fig:colonies}
+\end{figure}
+
+\begin{lemma}\label{lem:transfer}
+Every unit flow on $H$ gives a unit flow on $\Gamma$ from the colony
+of the root, with no greater energy.
+\end{lemma}
+\begin{proof}
+Choose one colony per occupied dimer, taking the root colony at $0$.
+Copy the current of each bond of $H$ between dimers to the corresponding
+edge between their representatives. Put zero on all other edges.
+At each representative the divergences in its dimer add, since internal
+currents cancel. Distinct copied bonds use distinct edges, so the energy
+can only decrease.
+\end{proof}
+
+\subsection{How much does one extra exit cost?}
+A genealogical edge between different dimers is \defn{external}. An
+\defn{incidence} is its end at a given colony. It records the external
+bond, hence the site in the dimer where the edge attaches. Add a
+\defn{formal entrance} to the root colony at $0$ along the bond
+$\{0,\mathbf e_2\}$. It supplies the root with an incoming direction
+and is never an edge of $\Gamma$.
+
+If we know only the contracted tree, we must sum over all trees inside each
+colony. By \eqref{eq:prefix} the result is a product over colonies, in which the factor of a colony depends
+only on its incidences. We now compute this factor. Fix a dimer and a nonempty
+set $I$ of distinct incidence labels with their prescribed bonds.
+An \defn{internal configuration} is a finite tree of particles in the
+dimer with all these incidences attached at their prescribed sites and
+with a cyclic order of the edges and incidences at each particle.
+Internal steps necessarily go to the other site. Choose any $j\in I$
+as the \defn{entrance} and root the tree at its attachment. Read the children at
+each particle in cyclic order starting just after its incoming edge or
+entrance. The other incidences are the \defn{exits}.
+
+For a configuration $\iota$ write $|\iota|$ for its particle count and
+$\deg_\iota(v)$ for the degree including incidences. Define the \defn{colony weight} by
+\begin{equation}\label{eq:w}
+       w(I)=\sum_\iota (2d)^{-(|\iota|+|I|-2)}
+                    \prod_{v\in\iota}p_{\deg_\iota(v)-1},
+             \qquad w(\varnothing)=1 .
+\end{equation}
+Indeed, there are $|\iota|-1$ internal steps and $|I|-1$ exits. The cyclic
+description shows that $w(I)$ does not depend on which label is the
+entrance. Equivalently, start an ordinary tree at the entrance site and
+stop each line on leaving the dimer. Label the outward steps in every
+way consistent with the exits. Summing the probabilities with these
+multiplicities gives \eqref{eq:w}, so $w(I)\le (|I|-1)!$. Labelling
+matters when several exits have the same bond.
+
+Moving an external edge removes one incidence from each of two colonies and adds
+one to each of two others. If each incidence contributed a fixed factor
+$\varepsilon$, this would not change the weight, as in the finite model of
+Section~\ref{sec:idea}. We would then have $w(I)=\mathrm{const}\cdot\varepsilon^{|I|}$, which
+is false. But it is enough that $w(I)$ is a \emph{sum} of terms in which some
+incidences, to be called unmarked, contribute the factor $\varepsilon$. We then
+move only edges with unmarked ends.
+
+\begin{lemma}[Marking incidences]\label{lem:coeff}
+There are $\varepsilon>0$ and weights $\beta(\Lambda)>0$ such that for all $I$,
+\begin{equation}\label{eq:expansion}
+                 w(I)=\sum_{\Lambda\subseteq I} \beta(\Lambda)\varepsilon^{|I|-|\Lambda|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first show that, for a constant $C_0$ independent of the bonds,
+\begin{equation}\label{eq:deletion}
+                  \sum_{i\in I} w(I\setminus\{i\})\le C_0 w(I).
+\end{equation}
+For $|I|=1$ use $w(I)\ge p_0$. For $|I|\ge2$ fix an entrance $j$ at
+$x$ and call the other site $y$. Choose $k\ge2$ with $p_k>0$.
+For each $i\ne j$, start with a configuration on $I\setminus\{i\}$
+entered at $j$. Prepend two particles $v,v'$ along the route
+\[
+              v\text{ at }x\ \longrightarrow\
+              v'\text{ at }y\ \longrightarrow\ \text{old root at }x .
+\]
+Give $v$ and $v'$ each $k$ children, the first as shown. At the site
+prescribed for $i$, use the second child for exit $i$. Make the other
+$2k-3$ children leaves in the dimer. Either attachment is possible
+without changing an old family size (Figure~\ref{fig:dimer}).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1.02cm,font=\small,>=Stealth]
+ \fill[teal!6,rounded corners=5pt] (1.25,-.4) rectangle (3.24,1.1);
+ \fill[teal!6,rounded corners=5pt] (8.85,-.4) rectangle (10.84,1.1);
+ \node[anchor=south,font=\small\bfseries] at (1.65,1.45) {Old entrance};
+ \node[anchor=south,font=\small\bfseries] at (8.4,1.45) {One added exit};
+ \foreach \x in {1.58,9.18} {
+   \draw[branch] (\x,.35)--++(.68,.46) node[dot] {};
+   \draw[branch] (\x,.35)--++(.68,-.46) node[dot] {};
+   \node[core,label=below:{$x$}] at (\x,.35) {};
+   \node[font=\footnotesize,teal!50!black,anchor=north] at (\x+.67,-.43) {old colony};
+ }
+ \draw[branch,->] (.02,.35)--(1.45,.35) node[midway,below] {$j$};
+ \draw[->,black!55,thick] (3.67,.35)--(4.54,.35);
+ \draw[branch,->] (4.98,.35)--(5.9,.35) node[midway,below] {$j$};
+ \draw[freeedge] (6.02,.35)--(7.6,.35)--(9.08,.35);
+ \draw[branch] (6.02,.35)--(6.02,-.51);
+ \draw[hold,->] (7.6,.35)--(7.6,-.68) node[midway,right] {$i$};
+ \node[core,label=above:{$v$ at $x$}] at (6.02,.35) {};
+ \node[core,label=above:{$v'$ at $y$}] at (7.6,.35) {};
+ \node[dot,label=below:{\footnotesize leaf at $y$}] at (6.02,-.51) {};
+\end{tikzpicture}
+\caption{Adding the exit $i$ at $y$ for $k=2$. At both new particles the first child continues the horizontal path. The second child of $v'$ is the exit $i$, and the second child of $v$ is a leaf. The sites $x,y$ belong to the same dimer.}
+\label{fig:dimer}
+\end{figure}
+
+The weight is multiplied by
+$\delta=p_k^2p_0^{2k-3}(2d)^{-2k}>0$. With $j$ fixed, following two
+first children recovers the old root, and the unique new exit at $v$
+or $v'$ identifies $i$. Thus the images for different $i$ are disjoint,
+giving
+\[
+             w(I)\ge\delta\sum_{i\in I\setminus\{j\}}w(I\setminus\{i\}).
+\]
+Average over $j$. Each summand occurs a fraction
+$(|I|-1)/|I|\ge1/2$ of the time, proving \eqref{eq:deletion} with
+$C_0=\max\{p_0^{-1},2/\delta\}$. This also proves positivity of $w$
+by induction.
+
+Set $\beta(\varnothing)=1$ and choose $0<\varepsilon<(2C_0)^{-1}$.
+Suppose $\beta$ has been defined for all proper subsets of $I$.
+Every proper subset omits at least one $i$. Counting it once for
+each omitted $i$ gives
+\[
+   \sum_{\Lambda\subsetneq I} \beta(\Lambda)\varepsilon^{|I|-|\Lambda|}
+      \le\varepsilon\sum_{i\in I} w(I\setminus\{i\})
+      \le \tfrac12 w(I).
+\]
+Define $\beta(I)$ to be the remaining weight. It is strictly positive.
+\end{proof}
+
+\subsection{Uniform choice of a joining edge}\label{sec:uniform}
+Given the contracted tree and the bonds of its edges, independently
+at each colony with incidence set $I$ choose its \defn{marked incidences}
+$\Lambda$ with probabilities
+\[
+                 \frac{\beta(\Lambda)\varepsilon^{|I|-|\Lambda|}}{w(I)} .
+\]
+The neighbouring colonies' names distinguish repeated bonds. The formal
+entrance has its own label. Both weights in \eqref{eq:expansion} are
+unchanged by relabelling that preserves the prescribed bonds.
+
+Call a tree edge \defn{fixed} if at least one end is marked, and
+\defn{free} otherwise. In this section our observation $\cD$ gives
+the named colonies with their dimers, the root colony, the mark status
+of the formal entrance, and all fixed edges with their bonds and the
+marks at both ends. This determines $\Gamma$. We hide the free
+connections and the interiors of all the colonies.
+
+For a free edge $e$ of the contracted ray, let $A_e$ be the root side
+of the contracted tree with $e$ removed. No fixed edge belongs to $\partial
+A_e$. Write $\sum_e'$ for a sum over these free ray edges.
+
+\begin{proposition}[Uniform exchange]\label{prop:uniform}
+For every nonnegative measurable test $\Phi$,
+\begin{equation}\label{eq:uniform}
+ \E\sum_e'\Phi(\cD,A_e,e)
+   =\E\sum_e'\frac1{|\partial A_e|}
+                    \sum_{f\in\partial A_e}\Phi(\cD,A_e,f).
+\end{equation}
+Here $\partial A_e$ is taken in $\Gamma$, with its edges directed
+outwards.
+\end{proposition}
+\begin{proof}
+We first sum over the colony interiors. Under
+$\mu_z$ give the distinguished slot a formal exit at $z$ along
+$\{z,z+\mathbf e_2\}$. Give it a separate label and include it when
+marking. Keep this formal exit and its mark only for counting, outside
+$\Gamma$ and $\cD$.
+
+\smallskip\noindent\emph{Step 1: the weight of one tree.}
+List the $l$ colonies in increasing order of their names
+$0<a_1<\cdots<a_l<1$. Fix their dimers, the tree on these labels,
+its bonds, both formal incidences and all marks. Write $I_K,\Lambda_K$ for
+the incidences and the marked ones at colony $K$. The density with
+respect to $da_1\cdots da_l$ on this simplex is
+\begin{equation}\label{eq:product}
+             2d\prod_K \beta(\Lambda_K)\varepsilon^{|I_K|-|\Lambda_K|}.
+\end{equation}
+Before marking, each incoming edge specifies the entrance to a colony.
+The exit labels say which subtrees are attached. One
+internal configuration per colony reconstructs the ordered tree and its
+distinguished slot uniquely. For each assignment of the ordered names to the colonies the names have density
+one, and different assignments give different data. The assignment of distinct
+labels to repeated exits is already counted in $w(I_K)$. So there is no
+additional factor $l!$.
+
+For $m$ particles in total the exponent of $(2d)^{-1}$ in the product
+of the configuration weights is
+\[
+          \sum_K\big(|K|+|I_K|-2\big)=m+2(l-1)+2-2l=m ,
+\]
+where $|K|$ here counts the particles of $K$. Formula~\eqref{eq:prefix}
+has exponent $m-1$ since the distinguished slot takes no step. This
+accounts for the prefactor $2d$. Finally, marking replaces each $w(I_K)$
+by its summand in \eqref{eq:expansion}.
+
+\smallskip\noindent\emph{Step 2: the weight of two trees.}
+Take independent ordinary trees from $0,z$, with the two formal labels
+now both entrances. Assign names and marks as above, revealing only
+the root at $0$ in $\cD$. The density of this forest is the product
+in \eqref{eq:product} without the prefactor $2d$. Indeed, $l-2$
+external edges give exponent $m-2$, the number of steps in two trees.
+
+\smallskip\noindent\emph{Step 3: cutting and gluing.}
+In the first experiment erase a free edge of the path between the two formal
+labels. This leaves two trees of colonies, one with the label at $0$ and one with
+the label at $z$, and we keep all remaining marks. Conversely, let two such trees
+be given, and let $A$ be the set of colonies of the first. Add any edge
+$f\in\partial A$ with both its ends unmarked. The result is a contracted tree in
+which $f$ is free and lies on the path between the two formal labels
+(Figure~\ref{fig:marks}). Since $\cD$ does not reveal free edges, it is the same
+before and after.
+
+Adding $f$ increases $|I_K|$ by one at two colonies and does not change any
+$\Lambda_K$. By the formulas of Steps~1 and~2, the density of the one tree is therefore
+$2d\varepsilon^2$ times that of the forest. This holds for \emph{every}
+$f\in\partial A$, even if the colonies in the forest do not visit the endpoints
+of its bond. Indeed, both densities were obtained by summing over interiors, all
+weights $\beta(\Lambda)$ are positive, and neither $\cD$ nor the test reveals the
+interiors. The entrances of the colonies in the second tree may change, but $w$
+does not depend on the entrance. In the notation of \eqref{eq:pairlaw} we have proved
+\[
+       \int\sum_e'\Phi(\cD,A_e,e)\,d\mu_z
+        = 2d\varepsilon^2\,\eord_{0,z}
+                      \left[\sum_{f\in\partial A}\Phi(\cD,A,f)\right].
+\]
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.8cm,font=\small,mk/.style={circle,fill=orange!85!black,inner sep=0pt,minimum size=4.5pt}]
+\fill[teal!10,rounded corners=8pt] (-.5,-1.35) rectangle (3.05,1.35);
+\node[teal!45!black] at (2.6,1.05) {$A$};
+\coordinate (a) at (0,0); \coordinate (b) at (1.4,.65); \coordinate (c) at (1.4,-.75); \coordinate (e) at (2.6,.1);
+\coordinate (p) at (4.3,.75); \coordinate (q) at (4.3,-.75); \coordinate (r) at (5.7,0); \coordinate (s) at (7.1,.6); \coordinate (u) at (7.1,-.6);
+\draw[hold] (a)--(b) (r)--(s) (c)--(e);
+\draw[branch] (a)--(c) (p)--(r)--(q) (r)--(u);
+\draw[candidate,line width=1.2pt] (b)--(p) (e)--(p) (e)--(q) (c)--(q);
+\draw[branch,densely dotted] (a)--(-.95,0) node[left] {formal, at $0$}; \draw[branch,densely dotted] (u)--(8.0,-.6) node[right] {formal, at $z$};
+\node[mk] at ($(a)!.22!(b)$) {}; \node[mk] at ($(r)!.78!(s)$) {}; \node[mk] at ($(r)!.22!(s)$) {}; \node[mk] at ($(c)!.78!(e)$) {};
+\foreach \n in {a,b,c,e,p,q,r,s,u} \node[core] at (\n) {};
+\end{tikzpicture}
+\caption{Two colony trees and the edges of $\partial A$ (dashed). Dots are marks. Tree edges with a mark are fixed (orange), and the others are free. Whichever dashed edge is added, it is a free edge on the path between the two formal labels, and the weight is the same.}
+\label{fig:marks}
+\end{figure}
+Replacing the test by its uniform boundary average preserves the
+right side.
+
+\smallskip\noindent\emph{Step 4: passage to infinity.}
+Average over $z\in D_R$ as before. Restrict to $|A_e|\le t$, now
+counting colonies. At most $t$ cuts qualify since their root sides
+strictly increase. A root side of size at most $t$ lies in $Q_{2t+2}$
+in space. Follow the contracted tree until the root side is exhausted
+or $t+1$ colonies have appeared. Inspecting the neighbouring dimers
+and one further layer reveals the boundary, the incident edges needed
+for marking, and all their names. This uses a fixed box for each $t$.
+Lemma~\ref{lem:local} gives equality for bounded local tests. As in
+Proposition~\ref{prop:starcut}, extend first to all nonnegative tests
+at fixed $t$, then let $t\to\infty$.
+\end{proof}
+
+%====================================================================
+\section{Recurrence in dimensions six and higher}\label{sec:rec}
+
+Applying Lemma~\ref{lem:segment} to Proposition~\ref{prop:uniform}
+will give a test for recurrence. The issue is that our count includes
+only free edges of the ray.
+
+\subsection{Why the fixed edges do not matter}
+Keep the free ray edges with $|A_e|\le t$ and let $J_t$ be their
+conditional mean signed current given $\cD$. Only finitely many root
+sides are possible. Each is connected in $\Gamma$ and lies in the
+finite \defn{graph ball} of radius $t$ about the root, consisting
+of all vertices reachable in at most $t$ steps. Given $\cD$, let $\alpha_A$ be the
+probability that $A$ occurs as one of these root sides.
+By \eqref{eq:uniform}, just as in \eqref{eq:conditional},
+$J_t=\sum_A\alpha_A i_A$, with $i_A$ now sending $1/|\partial A|$
+on each outward edge.
+
+If $\alpha_A>0$, no fixed edge crosses the boundary of $A$.
+Put back the fixed edges between the first and last retained edges.
+Since the root sides increase, we now have a segment. This leaves the
+flux through $\partial A$ unchanged (Figure~\ref{fig:segment}). The flux of the
+segment is at most one, and
+the same holds for the conditional mean. The empty segment gives zero.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1cm,>=Stealth,font=\small]
+\foreach \l/\r in {0/2,5/6} {
+  \fill[rounded corners=5pt,teal!12] (\l-.34,-.38) rectangle (\r+.34,.38);
+  \node[teal!55!black] at ({(\l+\r)/2},.6) {$A$};
+}
+\draw[black!45,line width=.9pt] (0,0)--(2,0) (7,0)--(8,0);
+\draw[black!45,line width=.9pt,->] (8,0)--(9.1,0) node[right] {$\infty$};
+\foreach \i in {3,5} \draw[hold] (\i,0)--(\i+1,0);
+\foreach \i/\sign in {2/+1,4/-1,6/+1} {
+ \draw[freeedge,->] (\i,0)--(\i+.91,0);
+ \node[teal!50!black] at (\i+.5,.53) {$\sign$};
+}
+\foreach \i in {0,...,8} \node[circle,inner sep=0pt,minimum size=4.8pt,fill=black!80] at (\i,0) {};
+\node[left] at (-.34,0) {$o$};
+\end{tikzpicture}
+\caption{The three arrows leave $A$ twice and enter it once. The intervening
+edges stay on one side of the boundary, so they contribute nothing to the net
+flux.}
+\label{fig:segment}
+\end{figure}
+
+By Lemma~\ref{lem:segment}, almost surely every unit flow $\theta$ on
+$\Gamma$ satisfies, simultaneously for all positive integers $t$,
+\[
+      \cE(\theta)\ge\sum_A\frac{\alpha_A}{|\partial A|}
+       =\E\left[\left.\sum_e'
+            \frac{\one_{\{|A_e|\le t\}}}{|\partial A_e|}
+                       \,\right|\,\cD\right].
+\]
+By conditional monotone convergence, to rule out all finite-energy
+flows it therefore suffices to show that
+\begin{equation}\label{eq:diverge}
+                       \sum_e'\frac1{|\partial A_e|}=\infty
+                           \qquad\text{almost surely}.
+\end{equation}
+
+\subsection{Counting contacts}\label{sec:cuts}
+Go back to the original spine. For $n\ge0$ a \defn{contact across $e_n$}
+is a pair of particles, one in a bush $i\le n$ and the other in a bush
+$i'>n$, whose sites are at lattice distance at most three.
+Write $\chi_n$ for the number of contacts. It is finite almost surely since the
+root side is finite and only finitely many particles visit each site.
+
+Why three? If $e_n$ goes between dimers, the two sides of the cut are
+unions of whole colonies. Choose one particle from each colony.
+For any two colonies in adjacent dimers we can get from one chosen
+site to the other in at most one step inside each dimer and one between
+them. As at most two bonds join the dimers, we obtain
+\begin{equation}\label{eq:contact}
+                         |\partial A_{e_n}|\le 2\chi_n .
+\end{equation}
+
+The \defn{height} of a particle in bush $i$ is its tree distance from
+$u_i$ (Figure~\ref{fig:bushes}). In dimension six the sum over all
+heights on both sides diverges, as we noted in Section~\ref{sec:idea}. We can discard
+exceptionally tall bushes on the finite side alone.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.74cm]
+\draw[branch,->] (0,0)--(9.6,0);
+\foreach \x in {.3,1.25,2.2,3.15,4.1,5.05,6,6.95,7.9,8.85} \node[dot] at (\x,0) {};
+\draw[hold] (2.2,0)--(2,0.65)--(2.38,1.12)--(2.15,1.55);
+\draw[hold] (6.95,0)--(6.7,.57)--(7.05,1.05);
+\node[bud] at (2.15,1.55) {}; \node[bud] at (7.05,1.05) {};
+\draw[candidate] (2.25,1.63).. controls (3.85,2.32) and (5.55,2.16)..(6.95,1.16);
+\node[font=\small,above] at (4.55,1.93) {sites at distance $\le 3$};
+\node[font=\small,left] at (2,.88) {$j$};
+\node[font=\small,right] at (7.01,.60) {$j'$};
+\node[below,font=\small] at (2.2,0) {$i$}; \node[below,font=\small] at (4.1,0) {$n$};
+\node[below,font=\small] at (5.05,0) {$n+1$}; \node[below,font=\small] at (6.95,0) {$i'$};
+\draw[black!65,dashed] (4.58,-.37)--(4.58,.84);
+\end{tikzpicture}
+\caption{A contact across $e_n$. The tree path between the two particles has $j+(i'-i)+j'$ edges. Only the heights $j$ on the left will be truncated.}
+\label{fig:bushes}
+\end{figure}
+
+\begin{lemma}[Contacts in a block]\label{lem:contacts}
+In dimension $d\ge6$ the variables $N^{-2}\sum_{N\le n<2N}\chi_n$ are
+\defn{uniformly~tight}, meaning that their upper tails tend to zero
+uniformly in $N$. For integers $N\ge1$ and real $\lambda\ge1$,
+\[
+          \Pp\left(\sum_{N\le n<2N}\chi_n>\lambda^2N^2\right)\le C/\lambda .
+\]
+\end{lemma}
+\begin{proof}
+In counting contacts across $e_n$, ignore
+particles of height greater than $l=\lceil\lambda N\rceil$ on the root side
+only. All affected bushes are among the first $2N$. Each has on average
+$\sigma^2$ side children, so by Lemma~\ref{lem:radius} the probability
+that any count changes is at most $CN/l$.
+
+At height zero the mean population of a bush is one, and at every
+positive height it is $\sigma^2$. For $i\le n<i'$ the two bushes have
+independent genealogies. Given these genealogies, the difference of the
+sites of two particles of heights $j,j'$ has the law of a walk of
+$j+(i'-i)+j'$ steps, by symmetry and independence along the path between
+them. With $a=n-i$ and $a'=i'-n$, the bound \eqref{eq:green} shows that the expected
+truncated count is at most
+\[
+ \begin{aligned}
+ C\sum_{a=0}^n\sum_{j=0}^l
+      \sum_{a'\ge1,\,j'\ge0}(1+a+j+a'+j')^{-3}
+   &\le C'\sum_{a=0}^n\sum_{j=0}^l(1+a+j)^{-1}\\
+   &\le C''(1+n+l).
+ \end{aligned}
+\]
+Indeed, there are $m$ choices with $a'+j'=m$, and
+$\sum_{m\ge1}m(u+m)^{-3}\le C/u$ for $u\ge1$. For the last bound
+group by $a+j$, which has at most $1+a+j$ representations.
+Summing over $n$ and applying Markov's inequality bounds the desired
+probability by
+\[
+                   CN/l+CN(N+l)/(\lambda^2N^2)\le C'/\lambda .\qedhere
+\]
+\end{proof}
+
+\subsection{Finding enough free edges}
+We need many free edges, even though marking is done only after the
+colonies have been formed. It suffices to find a pattern that forces
+two consecutive spine colonies to be single particles.
+
+Fix $k\ge2$ with $p_k>0$. At indices $n=3m+1$, $m\ge0$, require the
+three spine steps $e_{n-1},e_n,e_{n+1}$ to be in direction
+$+\mathbf e_2$. Require also that $u_n$ and $u_{n+1}$ each have $k$
+children and that all their side children step in direction
+$+\mathbf e_2$. Every edge incident to either particle then leaves
+its dimer. These two colonies are singletons.
+
+To sample the marks, give each particle an independent uniform variable
+and use the one at the entrance particle of each colony, putting the
+empty marked set first in the sampling order. At either singleton the
+chance of the empty set is
+$\varepsilon^{k+1}/w(I)\ge\varepsilon^{k+1}/k!$.
+Require both variables to fall below the last constant. Call the index
+\defn{successful} when all the requirements hold. Success makes $e_n$
+free. These trials concern disjoint families, steps and variables, so
+they are independent with a common positive probability. If $S_N$
+counts successes in $[N,2N)$, the strong law gives $S_N/N\to a>0$
+almost surely, where $a$ is one third of the success probability.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $d\ge6$]
+By \eqref{eq:contact} and Cauchy--Schwarz the part of the series
+\eqref{eq:diverge} coming from indices in $[N,2N)$ is at least
+\[
+      \sum_{\substack{N\le n<2N\\ n\text{ successful}}}\frac1{2\chi_n}
+             \ \ge\ \frac{S_N^2}{2\sum_{N\le n<2N}\chi_n}.
+\]
+If the series converges, the right side tends to zero. Since $S_N/N$
+has a positive limit, $N^{-2}\sum_{N\le n<2N}\chi_n$ must tend to infinity
+on that event. For each $\lambda\ge1$ Fatou's lemma and
+Lemma~\ref{lem:contacts} therefore give
+\[
+ \Pp(\text{the series converges})
+    \le\liminf_{N\to\infty}
+       \Pp\left(\sum_{N\le n<2N}\chi_n>\lambda^2 N^2\right)\le C/\lambda .
+\]
+Letting $\lambda\to\infty$ proves \eqref{eq:diverge}. Thus $\Gamma$ admits
+no unit flow of finite energy. By Lemma~\ref{lem:transfer} neither
+does $H$, which is recurrent by Lemma~\ref{lem:thomson}.
+\end{proof}
+
+%====================================================================
+% The lighter-tail appendix is not used in the main proof and is omitted
+% from the active Lean-verification scope of this version.
+\iffalse
+\appendix
+\section{Direct projection for lighter offspring tails}\label{sec:quick}
+
+Suppose $d=5$ and $\E\xi^{q+1}<\infty$ for some $4<q\le5$,
+as for binary or Poisson branching. We can now average the spatial
+spine itself, without moving it. Return to the observation $\cD$ on
+stars in Section~\ref{sec:stars}.
+
+The idea is to separate bonds according to the number $N_b$ of
+terminals. If $N_b$ is small, the first factor in \eqref{eq:direct}
+is small and \eqref{eq:starcut} controls the second. If $N_b$ is large,
+we shall count actual crossings of the bond by the spatial spine.
+Here the extra moment assumption is needed because a spine particle has
+the size-biased offspring law.
+
+\subsection{Higher moments for one tree}
+If $k\ge1$ is an integer with $\E\xi^k<\infty$, then
+\begin{equation}\label{eq:higher}
+                 \eord_x\ell_y^k\le C_kG(x,y).
+\end{equation}
+Put $g=G(\cdot,y)$ and let $M_{n,k}(x)$ denote the $k$th moment
+of the number of visits to $y$ through generation $n$ from $x$.
+For $k=1$ the bound holds with constant one. Assume it holds at all
+smaller orders. Given the number $\xi$ of children of the root, write
+$V_i$ for the visits from child $i$ and its descendants through
+generation $n$ of the original tree. Thus for $n\ge1$,
+\[
+ M_{n,k}(x)=\eord_x\!\left[\left(\one_{\{x=y\}}+
+                \sum_{i=1}^{\xi} V_i\right)^k\right].
+\]
+The terms $V_i^k$ contribute $P M_{n-1,k}$ in all, by criticality.
+In a product involving $j\ge2$ distinct children each exponent is
+less than $k$. Conditional independence and the induction hypothesis
+therefore bound their total contribution by
+$C_k \E[\xi^j](Pg)^j\le C'_k g^2$, since $Pg\le g$ and $g$ is bounded.
+Terms using the root visit are bounded by $C_k\one_{\{x=y\}}$.
+Thus $M_{n,k}\le P M_{n-1,k}+C_k g^2$. Iterate from
+$M_{0,k}=\one_{\{x=y\}}$ and use $G(g^2)\le Cg$ from \eqref{eq:gg}.
+Letting $n\to\infty$ proves \eqref{eq:higher}.
+
+\subsection{Bonds with many terminals}
+For $b=\{x,y\}$ let $X_b$ be the signed crossing number of the spatial
+spine and $\bar X_b$ the number of its traversals of $b$ in either direction.
+We first prove
+\begin{equation}\label{eq:quick}
+                         \E[\bar X_b^2 N_b^q]\le CG(0,x).
+\end{equation}
+Now use $g=G(\cdot,x)$, and put
+\[
+              V=\sum_i g(Y_i),\qquad W=\sum_i\hat\xi_i g(Y_i).
+\]
+These sums are finite almost surely, since $\E V=(G^2)(0,x)\le C$
+and $\E\hat\xi_i<\infty$. Conditional on $Y=(Y_i)$ and the spine
+family sizes, the visits to $\{x,y\}$ by one side tree in bush $i$
+have moments through order five at most $Cg(Y_i)$, by
+\eqref{eq:higher} and comparability of $G$ at neighbours. In the fifth
+power of the total side-tree count, terms involving $j$ distinct trees
+contribute at most $CW^j$. The spine itself contributes at most $CV$
+visits. On $\{\bar X_b>0\}$ we have $W\ge V\ge c$,
+so on this event
+\[
+ \E[(L_x+L_y)^5\mid Y,(\hat\xi_i)]\le CW^5,\qquad
+ \E[N_b^q\mid Y]\le C\E[W^q\mid Y]\le C'V^q .
+\]
+For the second estimate use $N_b\le2(L_x+L_y)$ and $q\le5$, then
+the triangle inequality in $L^q$ and $\E\hat\xi_i^q=\E\xi^{q+1}<\infty$.
+
+Since $\bar X_b\le\sum_i\one_{\{Y_i\in\{x,y\}\}}\le CV$ and $q+1\le6$,
+it remains to bound
+\[
+                 \E\sum_i\one_{\{Y_i\in\{x,y\}\}}V^6 .
+\]
+Order the six times in $V^6$ together with the marked visit $i$, allowing
+ties. By the Markov property each time after $i$ costs at most
+$\sup_w Gg(w)<\infty$. For the earlier times start with the marked
+visit kernel $G(\cdot,x)+G(\cdot,y)\le Cg$. Each preceding factor
+changes a bound $Cg$ to $CG(g^2)\le C'g$ by \eqref{eq:gg}. Evaluating
+at $0$ and summing over the finitely many orders proves \eqref{eq:quick}.
+
+\subsection{Summing the energy}
+The current $\theta(b)=\E[X_b\mid\cD]=\sum_{\pi(f)=b}J(f)$ is a unit flow
+on $H$. Take $2/q<\alpha<1/2$, possible since $q>4$, and consider
+$R\le\rho(b)<2R$.
+On bonds with $N_b\le R^\alpha$, \eqref{eq:direct} and
+\eqref{eq:pairmass} give
+\[
+                 \theta(b)^2\le 2R^{2\alpha}\sum_{\pi(f)=b}J(f)^2/c_f.
+\]
+Summing costs at most $CR^{2\alpha-1}$ in expectation by
+Proposition~\ref{cor:energy}, used with $s=R/2$. On the remaining
+bonds the event $\{N_b>R^\alpha\}$ is observed. Conditional Jensen
+and \eqref{eq:quick} give
+\[
+       \E[\theta(b)^2\one_{\{N_b>R^\alpha\}}]
+       \le R^{-\alpha q}\E[\bar X_b^2N_b^q]\le CR^{-\alpha q}G(0,x).
+\]
+Since $\sum_{x\in Q_{2R}} G(0,x)\le CR^2$, this part costs at most
+$CR^{2-\alpha q}$. Both exponents are negative. Summing over powers
+of two gives finite mean energy for $\theta$, and hence also for
+$\E[X_b\mid H]$ by another application of conditional Jensen.
+
+\fi
+\paragraph{Funding.}
+The National Natural Science Foundation of China supported Tianyi Bai
+(Grant Nos.~12595284, 12595280, and 12501195) and Yuval Peres
+(Grant No.~W2531011). Xinxin Chen was supported by the National Key Research
+and Development Program of China (No.~2022YFA1006500), the National Natural
+Science Foundation of China (Grant No.~12571148), and the Fundamental Research
+Funds for the Central Universities (No.~310432104). Xinyi Li and Runsheng Liu
+were supported by the National Natural Science Foundation of China
+(No.~12631006), the National Key Research and Development Program of China
+(No.~2021YFA1002700), and the Beijing Natural Science Foundation (JQ26001).
+
+\footnotesize\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ahj} O. Angel, T. Hutchcroft and A. A. J\'arai, On the tail of the branching random walk local time, \emph{Probab. Theory Relat. Fields} \textbf{180} (2021), 467--494.
+\bibitem{an} K. B. Athreya and P. E. Ney, \emph{Branching Processes}, Springer, 1972.
+\bibitem{rel-BCF} G. Ben Arous, M. Cabezas and A. Fribergh, Scaling limit for the ant in a simple high-dimensional labyrinth, \emph{Probab. Theory Relat. Fields} \textbf{174} (2019), 553--646.
+\bibitem{rel-BC} I. Benjamini and N. Curien, Recurrence of the $\Z^d$-valued infinite snake via unimodularity, \emph{Electron. Commun. Probab.} \textbf{17} (2012), 1--10.
+\bibitem{rel-BM} I. Benjamini and S. M\"uller, On the trace of branching random walks, \emph{Groups Geom. Dyn.} \textbf{6} (2012), 231--247.
+\bibitem{rel-BGGL} I. Benjamini, O. Gurel-Gurevich and R. Lyons, Recurrence of random walk traces, \emph{Ann. Probab.} \textbf{35} (2007), 732--738.
+\bibitem{rel-Croydon} D. A. Croydon, Random walk on the range of random walk, \emph{J. Stat. Phys.} \textbf{136} (2009), 349--372.
+\bibitem{rel-JN} A. A. J\'arai and A. Nachmias, Electrical resistance of the low dimensional critical branching random walk, \emph{Comm. Math. Phys.} \textbf{331} (2014), 67--109.
+\bibitem{kesten86} H. Kesten, Subdiffusive behavior of random walk on a random cluster, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{22} (1986), 425--487.
+\bibitem{kirchhoff} G. Kirchhoff, \"Uber die Aufl\"osung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Str\"ome gef\"uhrt wird, \emph{Ann. Phys. Chem.} \textbf{72} (1847), 497--508.
+\bibitem{ll} G. F. Lawler and V. Limic, \emph{Random Walk: A Modern Introduction}, Cambridge University Press, 2010.
+\bibitem{rel-LGL} J.-F. Le Gall and S. Lin, The range of tree-indexed random walk, \emph{J. Inst. Math. Jussieu} \textbf{15} (2016), 271--317.
+\bibitem{rel-LGL2} J.-F. Le Gall and S. Lin, The range of tree-indexed random walk in low dimensions, \emph{Ann. Probab.} \textbf{43} (2015), 2701--2728.
+\bibitem{lss} A. Legrand, C. Sabot and B. Schapira, Recurrence and transience of the critical random walk snake in random conductances, \emph{Electron. J. Probab.} \textbf{30} (2025), \href{https://doi.org/10.1214/24-EJP1264}{doi:10.1214/24-EJP1264}.
+\bibitem{rel-LLP} X. Li, R. Liu and Y. Peres, Random walk on an induced component of the uniform spanning forest, \href{https://arxiv.org/abs/2611.34095}{arXiv:2611.34095}.
+\bibitem{lp} R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+\bibitem{lpp} R. Lyons, R. Pemantle and Y. Peres, Conceptual proofs of $L\log L$ criteria for mean behavior of branching processes, \emph{Ann. Probab.} \textbf{23} (1995), 1125--1138.
+\bibitem{lps} R. Lyons, Y. Peres and X. Sun, Induced graphs of uniform spanning forests, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{56} (2020), 2732--2744.
+\bibitem{tlyons} T. Lyons, A simple criterion for transience of a reversible Markov chain, \emph{Ann. Probab.} \textbf{11} (1983), 393--402.
+\bibitem{nw} C. St.~J. A. Nash-Williams, Random walk and electric currents in networks, \emph{Proc. Cambridge Philos. Soc.} \textbf{55} (1959), 181--194.
+\bibitem{rsw} H. Richman, F. Shokrieh and C. Wu, Counting two-forests and random cut size via potential theory, \href{https://arxiv.org/abs/2308.03859}{arXiv:2308.03859}.
+\bibitem{shearer} A. D. Scott and A. D. Sokal, The repulsive lattice gas, the independent-set polynomial, and the Lov\'asz local lemma, \emph{J. Stat. Phys.} \textbf{118} (2005), 1151--1261.
+\bibitem{shearer85} J. B. Shearer, On a problem of Spencer, \emph{Combinatorica} \textbf{5} (1985), 241--245.
+\bibitem{zhu-cap} Q. Zhu, On the critical branching random walk I: branching capacity and visiting probability, \emph{Probab. Theory Relat. Fields} \textbf{196} (2026), 3243--3286. \href{https://arxiv.org/abs/1611.10324}{arXiv:1611.10324}.
+\bibitem{zhu2} Q. Zhu, On the critical branching random walk II: branching capacity and branching recurrence, \href{https://arxiv.org/abs/1612.00161}{arXiv:1612.00161}.
+\bibitem{zhu} Q. Zhu, Branching interlacements and tree-indexed random walks in tori, \href{https://arxiv.org/abs/1812.10858}{arXiv:1812.10858}.
+\end{thebibliography}
+\end{document}

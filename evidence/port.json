@@ -1,0 +1,13 @@
+{
+  "preserved_modules": 711,
+  "normalized_sha256": "e7c4a52ae2c74d91dfeded2698066adbf277873301e62ceea536243a682f70aa",
+  "audit_modules_reviewed_separately": [
+    "MergedAudit",
+    "MergedRoutes",
+    "MergedVerifier"
+  ],
+  "new_interface_modules": [
+    "RegistryModel",
+    "RegistryNetwork"
+  ]
+}

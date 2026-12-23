@@ -1,0 +1,357 @@
+Lattice-Probability
+Copyright 2026 Ahmed Bou-Rabee
+
+This product includes software developed at Anthropic, PBC.
+
+The following files are adapted from
+https://github.com/anthropics/formal-math, percolation subdirectory,
+commit 795efb86, Copyright 2026 Anthropic, PBC, and are used under the
+Apache License, Version 2.0 (see LICENSE):
+
+  LatticeProb/Prob/HarrisInequality/Harris.lean
+      adapted from percolation/Percolation/Literature/HarrisInequality.lean
+
+  LatticeProb/Prob/ErgodicTheorems/ZeroOne.lean
+      adapted from percolation/Percolation/Literature/ZeroOneLaw.lean
+      (the abstract and product sections only)
+
+  LatticeProb/Prob/HarrisInequality/HarrisVariants.lean
+      adapted from percolation/Percolation/Literature/LocallyMonotoneFKG.lean
+      (the product section only)
+
+The changes made to those files are: the namespace was changed from
+`Percolation.Literature` to `LatticeProb`, the percolation-specific sections and
+their imports were removed, and the module documentation was rewritten to
+describe the general statements alone.  The mathematical statements and their
+proofs are unchanged.
+
+The files under LatticeProb/Lattice/Planar/ are adapted from
+https://github.com/nitromannitol/rotor-23,
+commit 703754d6dd0c4ae190d08b89f4507bd14b847d4e, copyright 2026
+Ahmed Bou-Rabee and Yuval Peres, under the Apache License, Version 2.0
+(see LICENSE). They preserve the lattice geometry and contour proofs,
+with reduced imports, a new namespace and ASCII declaration spellings.
+The retained exploration and cyclic-order definitions support the S/W
+contour argument. No percolation library dependency is included.
+
+The following files are adapted from
+https://github.com/nitromannitol/Parking-Sharpness,
+Copyright 2026 Ahmed Bou-Rabee, under the Apache License, Version 2.0
+(see LICENSE):
+
+  LatticeProb/Prob/SpaceTimeWhiteNoise/WhiteNoise.lean
+  LatticeProb/Prob/ContinuumHeatKernel.lean
+  LatticeProb/Prob/SpaceTimeWhiteNoise/ContinuumNoiseField.lean
+  LatticeProb/Prob/ContinuumStoppingBounds.lean
+  LatticeProb/Prob/ContinuumStoppingValue.lean
+  LatticeProb/Prob/ContinuumQuarterBrownian.lean
+  LatticeProb/Prob/DoobMaximal.lean
+  LatticeProb/Analysis/KolmogorovChentsov.lean
+  LatticeProb/Analysis/WeightedJensen.lean
+  LatticeProb/Prob/MomentInequalities/Lyapunov.lean
+  LatticeProb/Prob/MomentInequalities/MomentNorm.lean
+  LatticeProb/Prob/WeakConvergenceAndTightness/WeakLimit.lean
+  LatticeProb/Prob/MarkovAndConditionalLaws/ExtendedMapping.lean
+  LatticeProb/Analysis/BoxClamp.lean
+  LatticeProb/Analysis/HeatEquation/HeatKernelHolder.lean
+  LatticeProb/Prob/ZHolder.lean
+
+The first fourteen files come from commit
+c368b8884476f5588b64e6be14c80be25327b6ac; HeatKernelHolder and ZHolder come
+from commit 27c7f7c21f2f93923054357cf740c1db521093d5. Their declarations
+use subject namespaces under LatticeProb, and their imports and documentation
+are adapted to this library. ZHolder takes the heat kernel and its explicit
+formula as parameters.
+
+The modules under LatticeProb/Graph/CopiedGraph/ adapt copied-graph definitions
+and elementary walk, tree and forest proofs from Ahmed Bou-Rabee's
+https://github.com/nitromannitol/finite-avalanche,
+commit 6696f7cde7e1676c0f34095f2378dc8a39f1dbc1.
+They retain original edge-copy IDs, use the LatticeProb namespace and
+universe-polymorphic carriers, and add tree-cut counting, path divergence and
+Poisson-potential proofs. LatticeProb/Graph/CopiedGraph/EXTRACTION.json records
+the original file hashes and declaration adaptations. No dependency on that
+repository is included.
+
+Files not named in this notice are original to this repository unless their header names another source.
+
+LatticeProb/Graph/CopiedGraph/RootedForestCounting.lean adapts the finite
+conditional-sum decomposition in Mathlib.Data.Fintype.BigOperators
+(Fintype.prod_dite) to additive sums. Mathlib is Apache-2.0 licensed; the
+source revision is 81a5d257c8e410db227a6665ed08f64fea08e997. This proof keeps
+Mathlib's copyright attribution in its source. The remaining new all-minors,
+incidence, root-matching and Cauchy–Binet proofs are original to this library.
+
+Disk alternation and polygonal separation
+
+LatticeProb/Topology/PolygonalChainsAndDisks/PolygonalChain.lean, PolygonalParityGeometry.lean and
+PolygonalParity.lean adapt code by Álvaro Begué from
+https://github.com/alonamaloh/schoenflies-lean,
+commit 05a43d29cde026618777db3d4e4316204ccca237, under Apache-2.0.
+Copyright (c) 2026 Álvaro Begué. All rights reserved.
+Original copyright and attribution are retained in the source headers.
+The license is retained in licenses/Schoenflies-Apache-2.0.txt.
+The other new disk-alternation and polygonal-chain proofs are original to this
+library. Exact adaptation hashes and prior proof-review commitments are
+recorded in LatticeProb/PORT-PROVENANCE.json.
+
+Terminal pairing and complementary-minor proofs
+
+The new terminal-order, copied-forest transport, determinant-coefficient,
+zero-sum bordering and complementary-minor proofs are original to this library.
+VertexTransport adapts the repository-local ReflTransGen.lift witness
+construction from GroundedTreeNormalization.lean, original SHA256
+820d1ba602326c41442c2ba46ae0faed4ece6addcdb00810c068a2840c36d1d2.
+The nonground subtype equivalences follow the repository-local constructions
+in GroundedTreeNormalization.lean and TerminalGreenInverse.lean. The signed
+complement-order proof uses the existing root-column expansion API.
+Exact source hashes and prior proof-review commitments are recorded in
+LatticeProb/PORT-PROVENANCE.json. These additions retain the library's supplied
+Apache-2.0 license; this notice does not create an additional license grant.
+
+Generic finite stacks, loop erasure and local plane topology
+
+The twelve finite-stack, loop-erasure and independent-cell modules listed in
+LatticeProb/WILSON-PLANE-PROVENANCE.json are extracted from Scott Armstrong's
+finite-avalanches formalization. The original loop-erasure attribution is
+retained in its source header. The six local-plane topology modules have the
+same source project. Exact source-byte hashes and independent source-port review
+commitments are recorded in that file; no source commit is asserted to contain
+previously uncommitted mathematical files. Copying and adaptation were
+explicitly authorized by the source author. The source checkout supplied no
+separate LICENSE; this notice asserts no additional historical license grant.
+The destination library's existing LICENSE is unchanged. No new third-party
+source payload or package dependency is introduced.
+
+Modules of the folders LatticeProb/LQG/Metric/, LatticeProb/LQG/MatedCRT/, LatticeProb/LQG/QuantumZipper/, LatticeProb/LQG/Dimension/, LatticeProb/LQG/HigherDim/, LatticeProb/LQG/Supercritical/, LatticeProb/Walk/ReflectedGMS/, LatticeProb/Walk/Reflected/, LatticeProb/Prob/BrownianBalls/, LatticeProb/Network/MeshOnly/ and LatticeProb/Gauss/GaussianLQG.lean (branch lean-v4.35; until the reorganization recorded in MIGRATION.md these formed LatticeProb/Bonanno/, and their module paths were prefixed by LatticeProb.Bonanno): copied from Leonardo Bonanno's lean-formalizations,
+https://github.com/leobon12/lean-formalizations, commit 31e7483e (each copied
+file names its source module in its header). The following modules under LatticeProb/LQG/Metric/Field/ are original
+to this library: CircleAvgVersion, CircleBumpRadial, CirclePairing, CircleParameter, LQGMeasureFieldMeasurable,
+LQGMeasureFieldMeasurableAmbient, RadialPointIntegrals, RadialPointRotation, WholePlaneCov, WholePlaneLateral. Apart from
+Mathlib, they build only on the copied modules, on one another, and on the original modules
+LatticeProb.Analysis.AnnuliAndCircleIntegrals.RotationalAverage and LatticeProb.Analysis.AnnuliAndCircleIntegrals.DistributionalLaplacian.
+The following modules under LatticeProb/Walk/ReflectedGMS/GMS/ are original to this library: AnnulusGoodHit,
+BadStartFractionErgodic, CappedHitBound, CellNetworkHitBound, CenteredLabelPath, CompactOffsetExitLaw,
+CurvePrefixDistance, DirichletRampEnergy, ExitPointClock, ExitPointRegularity, GoodCellCurveLaw, GoodPathStart,
+GoodPathStartOrigin, GoodStartDensity, GoodStartEvent, GoodStartMeasurable, GoodStartTransfer,
+HarmonicMeasureContinuity, LabelTimedPath, Lemma314LexMin, Lemma314LexMinAssembly, Lemma314Statement,
+NetworkHarmonicExtension, OriginExitLaw, OriginParentBlock, ParentBlockSmallCells, PathCurveLevyProkhorov,
+PathIncrementBound, RepresentativePathBridge, ScaledPathLevyProkhorov, SquareBoundaryCells, SquareExitRegularity,
+SquareRadiusChoice, SuperharmonicHitBound, Theorem310, Theorem310Statement, TimedStepCurveLaw,
+TranslatedBrownianCurveBound, UniformSquareExitLaws, UniformStartBadFraction, UniformStartWindow, WalkExitLawSeparation,
+WalkLeavesBoundedSets, WalkSimilarityCovariance, WalkTailCoupling, WindowBadArea, WindowDiamSqDegreeSum,
+WindowHitGoodCell. The modules AEDecodedDistance, AELineConnectedSupport, AERawConfigSupport, AdmissibleConductanceMeasurable, AdmissibleDistortionMeasurable, AdmissibleIndexed, CellConfigBallBasis, CellConfigSupportBasis, CellConfigSupportedRealization, CodedAdmissibleMeasurable, DecodedDistanceAEMeasurable, DistortionInfimumInversePairs, DistortionInfimumUniversal, IndexedConductanceDistortion, IndexedConductanceMeasurable, RestrictedCodeSlots, TypedConductanceMeasurable, VariableRadiusCodedAdmissible, VariableRadiusSlotNear, which formed LatticeProb/ReflectedGMS/GMS/ until the reorganization, are original to this library as well. The modules CodeMeasurable, CodeMeasurableLocal, CodingDef, CodingValid,
+GeomTopTransfer, HypothesisTransfer, HypothesisTransferGMS, HypothesisTransferSplit, InterpolatedConvergence,
+LineConnectedMeasurable, LineConnectedPoint, Theorem116, Theorem116Statement, ValidCodeSet, WalkIdentification,
+WalkJumpChainLaw, WalkSRWLaw, WalkStepPath, WeakConvergenceTransfer of that directory are copied from the same repository at commit
+fdb5cad, from its directory ReflectedGMS/GMS, and name their source module in their header.
+Further modules of those folders are copied from the same repository at commit fdb5cad (its Lean sources are those
+of 31e7483e), from its directories BouRabeeGwynne, HigherDimLFPP, LQGDimension, LQGMetric, MatedCRTHarmonic, MeshOnly, QuantumZipper and
+SupercriticalLQGUniqueness. Where only some declarations of a source file
+are used, the copied file keeps those in their source order, with statements and proofs unchanged, and its header states
+that the others are omitted; every edit made for Lean v4.35 is listed in the header of the file concerned.
+In LatticeProb/LQG/MatedCRT/GMCUpper/Model.lean, CircleBox.lean and CircleCover.lean, the sample space of the circle-average
+declarations used by LatticeProb.LQG may lie in any universe instead of Type; the headers of those files name them.
+LatticeProb/LQG/QuantumZipper/Proofs/GMC/BdryMomentsSup.lean copies the full
+source module at commit fdb5cad17d11550228cf8dbaf6216e69fc3d2d82; its header
+describes the Mathlib compatibility changes.
+The modules under LatticeProb/LQG/MatedCRT/Planar/Topology/Jordan/ are that repository's port of code by
+R. Kirov, https://github.com/rkirov/jordan_pick, commit b3c9b7cf7358bf81a077d78ad67e6e8247869ddd, files
+JordanPick/JordanCurve.lean, JordanPick/JordanCurve/Arcs.lean and JordanPick/JordanCurve/Brouwer.lean, under Apache-2.0 (see LICENSE). The module docstrings name the
+original file and the changes made (imports, namespaces, and edits forced by the Lean version); the assembly theorems
+jordan_curve_components and jordan_curve_components_complex are additions of that repository.
+
+LatticeProb/Prob/MeasurableSelection/AnalyticUniversalMeasurable.lean is adapted from
+https://github.com/nitromannitol/subdiffusive-process, file
+SubdiffusiveProcess/Paper/prop_quenched_convergence.lean, commit
+c14a982f42e4bc206d88ef2f80dd4bf3cb79aea8, under the Apache License,
+Version 2.0 (see LICENSE). The module header states that the capacitability
+argument is the part adapted from that file.
+
+LatticeProb/Percolation/Critical/, LatticeProb/Percolation/CriticalZ3/,
+LatticeProb/Graph/SpanningForest/, LatticeProb/Topology/Cannon/, LatticeProb/Prob/Ising/,
+LatticeProb/Analysis/BiholderTransport/ and LatticeProb/Analysis/PDE/: copied from OpenAI's math
+repository, https://github.com/openai/math, commit 4eaee875 (the Lean library under lean/,
+namespace OAI), by OpenAI, under the Apache License, Version 2.0. The license is retained in
+licenses/OpenAI-math-Apache-2.0.txt. Declaration names are unchanged. Each copied file names its
+source file and the commit in its header, gives its module path in place of the source module
+OAI.<path>, and lists its changes.
+
+LatticeProb/Percolation/FormalMath.lean and the files under
+LatticeProb/Percolation/FormalMath/ are copied from
+https://github.com/anthropics/formal-math, percolation subdirectory, commit 795efb86,
+Copyright 2026 Anthropic, PBC, under the Apache License, Version 2.0. That folder retains
+the source's LICENSE and NOTICE, and each file names its source file in its header.
+LatticeProb/Percolation/BondPercolation.lean is also adapted in part from that source.
+
+The following files outside LatticeProb/Lattice/Planar/ are also adapted from
+https://github.com/nitromannitol/rotor-23,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Graph/CyclicRank.lean
+  LatticeProb/Graph/EulerianPath.lean
+  LatticeProb/Graph/Konig.lean
+  LatticeProb/Percolation/BondPercolation.lean
+  LatticeProb/Percolation/FiniteProductPivotal.lean
+  LatticeProb/Prob/TotalVariationAndPhaseConvergence/TotalVariation.lean
+
+The files under LatticeProb/Prob/Scaling/ and LatticeProb/Parking/ParticleDrivenAgree/ (the latter from
+commit 66d817d), and the following files, are also adapted from
+https://github.com/nitromannitol/Parking-Sharpness,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Prob/MomentInequalities/ConvexOrder.lean
+  LatticeProb/Prob/MomentInequalities/ConvexProduct.lean
+  LatticeProb/Prob/MomentInequalities/ExpTail.lean
+  LatticeProb/Prob/MomentInequalities/IntegerConvexMinorant.lean
+  LatticeProb/Prob/MomentInequalities/Laplace.lean
+  LatticeProb/Prob/MomentInequalities/LinearConvex.lean
+  LatticeProb/Prob/MomentInequalities/NearFamily.lean
+  LatticeProb/Prob/MomentInequalities/TwoPointOrder.lean
+  LatticeProb/Walk/LocalLimitTheorem/BinomLaw.lean
+  LatticeProb/Walk/LocalLimitTheorem/LatticeKernel.lean
+  LatticeProb/Walk/RiemannLattice.lean
+
+The following files are adapted from https://github.com/nitromannitol/Exploding-Sandpiles,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Graph/Boundary.lean
+  LatticeProb/Lattice/NearestPoint.lean
+  LatticeProb/Combinatorics/Order/ENatArrival.lean
+  LatticeProb/Percolation/ProductDomination.lean
+  LatticeProb/Percolation/ProductDomination/Countable.lean
+  LatticeProb/Percolation/ProductDomination/Cylinder.lean
+  LatticeProb/Percolation/ProductDomination/Domination.lean
+  LatticeProb/Percolation/ProductDomination/DominationCouple.lean
+  LatticeProb/Percolation/ProductDomination/DominationFinite.lean
+  LatticeProb/Percolation/ProductDomination/General.lean
+  LatticeProb/Percolation/ProductDomination/UpHull.lean
+  LatticeProb/Percolation/Peierls/Animals.lean
+  LatticeProb/Percolation/Peierls/Basic.lean
+  LatticeProb/Percolation/Peierls/Bound.lean
+  LatticeProb/Percolation/Peierls/Boundary.lean
+  LatticeProb/Percolation/Peierls/CenterBox.lean
+  LatticeProb/Percolation/Peierls/ClosedAnimals.lean
+  LatticeProb/Percolation/Peierls/KingWalk.lean
+  LatticeProb/Percolation/Peierls/StarCount.lean
+  LatticeProb/Sandpile/Recurrence.lean
+  LatticeProb/Sandpile/Toppling.lean
+  LatticeProb/Sandpile/Waves.lean
+
+The following files adapt code from the Lean formalization accompanying Bou-Rabee and Gwynne,
+*Harmonic balls in Liouville quantum gravity*, arXiv:2208.11795, which is
+https://github.com/nitromannitol/Harmonic-Balls-LQG, under the Apache License, Version 2.0
+(see LICENSE). The header of each file names that formalization:
+
+  LatticeProb/Gauss/CameronMartinDerived.lean
+  LatticeProb/Gauss/CameronMartinDerived2.lean
+  LatticeProb/Gauss/CircleAverageApprox.lean
+  LatticeProb/Gauss/CircleAverageApprox2.lean
+  LatticeProb/Gauss/GFF.lean
+  LatticeProb/Gauss/GFFAffineInvariance.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasure.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureDerived.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureFullSupport.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureFullSupport2.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureFullSupport3.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureInputs.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureLocality.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureLocality2.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomic.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicAll.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassAffine.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassLocality.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassMixture.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassPoly.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassRescaled.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassScaled.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassTail.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassWeight.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassWholePlane.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicOrigin.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureSquare.lean
+  LatticeProb/LQG/MetricAndGraphDistance/LQGMetric.lean
+  LatticeProb/LQG/InternalMetric/LQGMetricMeasurable.lean
+  LatticeProb/LQG/MetricAndGraphDistance/LQGMetricUniv.lean
+  LatticeProb/LQG/MeasureConstruction/LQGWeylScaling.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetricDerived.lean
+  LatticeProb/LQG/MetricAndGraphDistance/LiouvilleGraph.lean
+  LatticeProb/LQG/MeasureConstruction/MassFunctional.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylCompositionOuter.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylCompositionOuter2.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylInternalClosed.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylOffOrigin.lean
+  LatticeProb/Prob/WeylMassMeasurable.lean
+  LatticeProb/Prob/WeylSupMeasurable.lean
+
+The following files are adapted from
+https://github.com/nitromannitol/Divisible-Sandpile-Percolation,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Analysis/SmoothMaximum/SoftComposition.lean
+  LatticeProb/Analysis/SmoothMaximum/SoftMaximum.lean
+  LatticeProb/Analysis/SmoothMaximum/SoftStability.lean
+  LatticeProb/Prob/MomentInequalities/EfronSteinInequality.lean
+  LatticeProb/Prob/MomentInequalities/ExponentialMoments.lean
+  LatticeProb/Prob/MomentInequalities/LaplaceTransform.lean
+  LatticeProb/Prob/BerryEsseen/MultivariateBerryEsseen.lean
+  LatticeProb/Prob/BerryEsseen/MultivariateBerryEsseenTarget.lean
+  LatticeProb/Percolation/Crossing.lean
+  LatticeProb/Percolation/RSW.lean
+  LatticeProb/Prob/TaylorComparison.lean
+  LatticeProb/Prob/MomentInequalities/WeightedCLT.lean
+
+The following files are adapted from https://github.com/nitromannitol/ORRW-Lower-Bound,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Walk/SimpleRandomWalkKernels/InsertionSum.lean
+  LatticeProb/Walk/SimpleRandomWalkKernels/Lazy.lean
+  LatticeProb/Walk/SimpleRandomWalkKernels/ResistancePacking.lean
+
+The following files are adapted from https://github.com/nitromannitol/Divisible-Sandpile-RWRS,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Prob/MomentInequalities/WeightedWeakLaw.lean
+
+The following files are adapted from https://github.com/nitromannitol/Dynamic-Dimensional-Reduction,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Combinatorics/Order/EventuallyConstant.lean
+  LatticeProb/Sandpile/Toppling.lean
+
+The following files are adapted from https://github.com/nitromannitol/Unique-Continuation-Planar,
+under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
+repository:
+
+  LatticeProb/Network/Caccioppoli.lean
+  LatticeProb/Network/HarmonicAlgebra.lean
+
+The modules under LatticeProb/Prob/BrownianBalls/Upstream/BrownianMotion/ and
+LatticeProb/Prob/BrownianBalls/Upstream/KolmogorovExtension/ are copies, made in Leonardo
+Bonanno's lean-formalizations, of code from https://github.com/RemyDegenne/brownian-motion,
+commit 314f04a34ff75e18fd383917ae7fe7d77beb1b6f, and from
+https://github.com/RemyDegenne/kolmogorov_extension4, commit
+7d76e184c3d2138a2741baf923b57e9a01b9cf25, both under the Apache License, Version 2.0; each
+file keeps the copyright and author lines of its source. LatticeProb/Prob/BrownianExcursions/DyadicExitApprox.lean
+and LatticeProb/Prob/BrownianBalls/DyadicExitApprox.lean adapt a section of
+BrownianMotion/StochasticIntegral/ApproxSeq.lean of the first, and
+LatticeProb/Prob/BrownianBalls/BrownianProjectiveLaw.lean adapts the extension proof of
+the second.
+
+LatticeProb/Topology/ComponentVisitCodes/ContinuousMapBorel.lean is adapted from Mathlib's
+Mathlib/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean (commit a4c8ef0a), and
+LatticeProb/Topology/Length/VariationCompat.lean from Mathlib's
+Mathlib/Topology/EMetricSpace/BoundedVariation.lean (commit 06535612). Mathlib is Apache-2.0
+licensed; each file keeps Mathlib's copyright line.
+
+LatticeProb/Combinatorics/LoopErasure/Basic.lean adapts the chronological loop erasure of
+https://github.com/nitromannitol/finite-avalanche, under the Apache License, Version 2.0
+(see LICENSE).

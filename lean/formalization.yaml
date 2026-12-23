@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Recurrence and transience of the spatial trace of critical branching random walk"
+  description: >-
+    Start a critical Galton–Watson tree conditioned to survive at the origin
+    of the integer lattice. Give its edges independent simple random walk
+    increments and retain each traversed bond only once. For every offspring
+    law with finite positive variance, simple random walk on the resulting
+    trace is almost surely transient in dimension five and recurrent in all
+    dimensions at least six. In dimension five the trace admits a random
+    unit flow to infinity of finite mean energy, measurable with respect to
+    the observed bonds. The effective resistance to infinity has finite mean.
+  authors:
+    - Tianyi Bai
+    - Xinxin Chen
+    - Xinyi Li
+    - Runsheng Liu
+    - Yuval Peres
+  responsible_maintainers:
+    - Tianyi Bai
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.PR]
+  msc2020: ["60J80", "60G50"]
+
+sources:
+  - title: "Recurrence and transience of the spatial trace of critical branching random walk"
+    authors:
+      - Tianyi Bai
+      - Xinxin Chen
+      - Xinyi Li
+      - Runsheng Liu
+      - Yuval Peres
+    type: paper
+    relationship: formalizes
+    location: "Unpublished manuscript, revised 23 December 2026, paper/critical_brw_merged-Dec23.pdf"
+    note: >-
+      The source is the merged manuscript included in this repository.
+      Theorem 1.1 is on page 2 and Theorem 1.2 on page 3. The numbered
+      statements and their TeX locations are indexed in docs/MERGED-INVENTORY.md.
+
+related_formalizations:
+  - id: "https://github.com/nitromannitol/Lattice-Probability/tree/4813e841be22ce80bb1ad2d24ba606a63eb98b8a"
+    relationship: adapts
+    note: >-
+      The required LatticeProb modules were ported to the Lean module system.
+      These files retain their upstream Apache-2.0 license and notice.
+  - id: "https://github.com/sascha2718/qi-trees-and-matching-lean/tree/35e78969d036b4f663fc9a96d8c22750834a6ac4"
+    relationship: builds-on
+    note: >-
+      BranchingProcess.Field, Word and Sample supply product fields and
+      finite-alphabet constructions. These files retain their Apache-2.0 license.
+
+status:
+  scope: >-
+    The two comparison targets are Theorems 1.1 and 1.2. The ledger covers
+    the numbered claims, numbered equations and supporting arguments of
+    Sections 1–8 of the active manuscript. It excludes a disabled appendix.
+    The comparison makes no assertion about simple random walk on the
+    trace in dimensions one through four. Proof verification of the
+    exported draft is in progress.
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents worked on the Lean proofs, definitions, manuscript
+        correspondence and verification scripts. Exact model versions for
+        the earlier development are unconfirmed.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex prepared the module migration, independent statement, proof
+        interface, public documentation and verification tools. Checks use
+        Lean, Lake, Mathlib and local Python scripts.
+      cost:
+        wall_time: not tracked for the full development
+        spend_usd: not tracked
+        hardware: local Windows workstation for the draft checks
+      prompting_notes: >-
+        The task specified the manuscript, target theorems, proof preservation
+        and dependency audits. Agents iterated using compiler diagnostics.
+  notes: >-
+    Humans supplied the mathematical source and directed the work.
+    The model designation above refers to this preparation pass.
+    Complete model usage, effort and costs for earlier work are unavailable.
+
+fidelity:
+  divergences: >-
+    The surviving tree is sampled by a size-biased marked spine with ordinary
+    off-spine offspring. The walk starts at zero and return means a return
+    at strictly positive time. Each undirected trace edge has one positive
+    coordinate orientation and unit conductance. The construction first
+    works on an enlarged probability space. The statement uses the
+    projection to observed trace bonds on the original spatial sample and
+    includes measurability of the resistance. The detailed correspondence
+    and separate supporting arguments are recorded in docs/MERGED-MAP.md.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    Automated checks and a source-to-declaration ledger accompany the
+    draft. No independent human review, author approval of the interface
+    or Palomar review is claimed.
+
+alignment:
+  namespace: BRW
+  statements:
+    - source: "Theorem 1.1"
+      lean: BRW.main_merged
+      module: Solution
+      status: verification pending
+      note: "Quenched positive-time return, almost surely over tree and increments."
+    - source: "Theorem 1.2"
+      lean: BRW.flow_merged
+      module: Solution
+      status: verification pending
+      note: "Measurable trace-only flow and finite mean effective resistance."
+
+acknowledgements: >-
+  Lean and Mathlib, Ahmed Bou-Rabee's Lattice-Probability,
+  and the BranchingProcess development of Jayadev S. Athreya and Sascha Troscheit.
