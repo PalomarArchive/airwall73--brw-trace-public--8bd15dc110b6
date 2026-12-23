@@ -60,10 +60,25 @@ status:
     the numbered claims, numbered equations and supporting arguments of
     Sections 1–8 of the active manuscript. It excludes a disabled appendix.
     The comparison makes no assertion about simple random walk on the
-    trace in dimensions one through four. Proof verification of the
-    exported draft is in progress.
+    trace in dimensions one through four. Both targets compile locally
+    in Lean. The independent export checks and the wider ledger audit
+    are in progress.
   sorry_count: 0
   sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BRW.main_merged
+      file: lean/Solution.lean
+      comparator_config: lean/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: BRW.flow_merged
+      file: lean/Solution.lean
+      comparator_config: lean/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
 
 automation:
   methods:
@@ -106,8 +121,9 @@ fidelity:
     at strictly positive time. Each undirected trace edge has one positive
     coordinate orientation and unit conductance. The construction first
     works on an enlarged probability space. The statement uses the
-    projection to observed trace bonds on the original spatial sample and
-    includes measurability of the resistance. The detailed correspondence
+    projection to observed trace bonds on the original spatial sample. It
+    includes measurability of the observation and the resistance, together
+    with almost-everywhere measurability of the flow energy. The detailed correspondence
     and separate supporting arguments are recorded in docs/MERGED-MAP.md.
 
 review:
@@ -125,12 +141,12 @@ alignment:
     - source: "Theorem 1.1"
       lean: BRW.main_merged
       module: Solution
-      status: verification pending
+      status: proved
       note: "Quenched positive-time return, almost surely over tree and increments."
     - source: "Theorem 1.2"
       lean: BRW.flow_merged
       module: Solution
-      status: verification pending
+      status: proved
       note: "Measurable trace-only flow and finite mean effective resistance."
 
 acknowledgements: >-

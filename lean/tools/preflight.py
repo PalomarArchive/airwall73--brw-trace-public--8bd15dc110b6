@@ -207,7 +207,17 @@ def metadata(files):
     require(info["review"]["status"] and all(x["method"] for x in info["automation"]["methods"]),
             "Review or automation disclosure")
     require(info["status"]["sorry_count"] == info["status"]["sorry_in_definitions"] == 0, "Admissions")
-    require([s["lean"] for s in info["alignment"]["statements"]] == TARGETS, "Metadata alignment")
+    status = info["status"]
+    require(set(status["axioms"]) == AXIOMS, "Reported axioms")
+    require([s["declaration"] for s in status["main_results"]] == TARGETS, "Reported main results")
+    for item in status["main_results"]:
+        require(item["file"] == "lean/Solution.lean" and item["comparator_config"] == "lean/comparator.json"
+                and item["sorry_count"] == 0 and set(item["axioms"]) == AXIOMS and
+                item["literature_dependencies"] == [], "Unexpected main result metadata")
+    alignment = info["alignment"]["statements"]
+    require([s["lean"] for s in alignment] == TARGETS and
+            [s["source"] for s in alignment] == ["Theorem 1.1", "Theorem 1.2"] and
+            all(s["module"] == "Solution" for s in alignment), "Metadata alignment")
     print(f"metadata={info['version']} license={p['license']} authors={len(p['authors'])} "
           f"review={info['review']['status']}")
 
