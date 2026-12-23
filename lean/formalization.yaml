@@ -13,13 +13,13 @@ project:
     unit flow to infinity of finite mean energy, measurable with respect to
     the observed bonds. The effective resistance to infinity has finite mean.
   authors:
-    - Tianyi Bai
-    - Xinxin Chen
-    - Xinyi Li
-    - Runsheng Liu
-    - Yuval Peres
+    - name: Tianyi Bai
+      github: airwall73
+      orcid: "0000-0003-0642-3891"
   responsible_maintainers:
-    - Tianyi Bai
+    - name: Tianyi Bai
+      github: airwall73
+      orcid: "0000-0003-0642-3891"
   license: CC-BY-4.0
 
 classification:
@@ -75,23 +75,29 @@ automation:
         correspondence and verification scripts. Exact model versions for
         the earlier development are unconfirmed.
     - method: agent
-      models: ["GPT-6"]
-      framework: OpenAI Codex
+      models: ["gpt-6.3-astra"]
+      framework: OpenAI Codex goal runner, orchestrated by DeepSeek Harness
       tool_setup: >-
-        Codex prepared the module migration, independent statement, proof
-        interface, public documentation and verification tools. Checks use
-        Lean, Lake, Mathlib and local Python scripts.
+        Account 3 Codex with gpt-6.3-astra at reasoning effort persistent
+        produced the Lean proofs and Palomar adaptation under maintainer
+        direction. The orchestration used local Lean, Lake and pinned Mathlib
+        with serial memory-limited builds and Python audit scripts.
       cost:
         wall_time: not tracked for the full development
         spend_usd: not tracked
         hardware: local Windows workstation for the draft checks
       prompting_notes: >-
-        The task specified the manuscript, target theorems, proof preservation
-        and dependency audits. Agents iterated using compiler diagnostics.
+        Tasks specified the manuscript, target theorems, proof preservation,
+        dependence on no unproved literature inputs, and audits of axioms,
+        forbidden constructs and statement coverage. Agents iterated using
+        compiler diagnostics and retained the evidence.
   notes: >-
-    Humans supplied the mathematical source and directed the work.
-    The model designation above refers to this preparation pass.
-    Complete model usage, effort and costs for earlier work are unavailable.
+    The human author supplied the mathematical manuscript, set the goals
+    and approved this formalization. The earlier reused development was
+    AI-assisted, but its exact model versions are not recoverable from the
+    records here, so they are left unconfirmed. The listed model applies
+    to the Dec 23-24 construction and Palomar adaptation. Costs were
+    subscription-based or not separately tracked.
 
 fidelity:
   divergences: >-
@@ -108,9 +114,10 @@ review:
   status: unchecked
   reviewers: []
   notes: >-
-    Automated checks and a source-to-declaration ledger accompany the
-    draft. No independent human review, author approval of the interface
-    or Palomar review is claimed.
+    The responsible author approved this AI-generated formalization and
+    its submission. No line-by-line human review of the Lean proofs and no
+    independent peer review is claimed; Palomar review has not yet occurred.
+    Automated checks and a source-to-declaration ledger accompany the draft.
 
 alignment:
   namespace: BRW
